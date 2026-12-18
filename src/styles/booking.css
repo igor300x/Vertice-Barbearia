@@ -1,0 +1,1283 @@
+/* ==========================================================================
+   booking.css — ASSISTENTE DE AGENDAMENTO EM 5 ETAPAS
+   ========================================================================== */
+
+.booking-page {
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem);
+}
+
+/* --------------------------------------------------------------------------
+   1. CABEÇALHO
+   -------------------------------------------------------------------------- */
+.booking-page__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.booking-page__head h1 {
+  margin: 0.55rem 0 0.8rem;
+  max-width: 18ch;
+}
+
+.booking-page__head .lead {
+  max-width: 54ch;
+}
+
+.booking-page__head-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   2. ESTRUTURA GERAL
+   -------------------------------------------------------------------------- */
+.booking-page__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.booking-page__main {
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.booking-page__step {
+  min-height: 24rem;
+  padding-top: 1.35rem;
+  animation: fade-up 380ms var(--ease-out) both;
+}
+
+/* --------------------------------------------------------------------------
+   3. STEPPER
+   -------------------------------------------------------------------------- */
+.stepper {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-outline-soft);
+}
+
+.stepper__list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stepper__item {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.stepper__item:last-child {
+  flex: 0 0 auto;
+}
+
+.stepper__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-ink-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: default;
+  white-space: nowrap;
+}
+
+.stepper__button:not(:disabled) {
+  cursor: pointer;
+}
+
+.stepper__button:not(:disabled):hover .stepper__number {
+  border-color: var(--color-gold);
+}
+
+.stepper__number {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-outline);
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-size: 0.7rem;
+  font-weight: 700;
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast),
+    color var(--duration-fast),
+    box-shadow var(--duration-fast);
+}
+
+.stepper__item.is-current .stepper__number {
+  border-color: var(--color-gold);
+  background: linear-gradient(180deg, #ffffff, #ededed);
+  color: var(--color-surface);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.14);
+}
+
+.stepper__item.is-current .stepper__button {
+  color: var(--color-ink);
+}
+
+.stepper__item.is-done .stepper__number {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-gold);
+}
+
+.stepper__item.is-done .stepper__button {
+  color: var(--color-gold-light);
+}
+
+.stepper__line {
+  flex: 1;
+  height: 1px;
+  margin-inline: 0.55rem;
+  background: var(--color-outline-soft);
+}
+
+.stepper__item.is-done .stepper__line {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.2));
+}
+
+.stepper__progress {
+  height: 3px;
+  margin-top: 0.9rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-outline-soft);
+}
+
+.stepper__progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffffff, var(--color-gold), #e8e8e8);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.6);
+  transition: width 400ms var(--ease-out);
+}
+
+/* --------------------------------------------------------------------------
+   4. CONTEÚDO COMUM DAS ETAPAS
+   -------------------------------------------------------------------------- */
+.step {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.step__head h2 {
+  font-size: clamp(1.3rem, 2.2vw, 1.55rem);
+  margin-bottom: 0.35rem;
+}
+
+.step__head p {
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+  max-width: 62ch;
+}
+
+.step__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.7rem;
+  color: var(--color-ink-muted);
+}
+
+.step__note svg {
+  flex-shrink: 0;
+  color: var(--color-gold);
+  margin-top: 2px;
+}
+
+.step-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 2.5rem 1.25rem;
+  text-align: center;
+}
+
+.step-empty__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 0.3rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-gold);
+}
+
+.step-empty p {
+  max-width: 40ch;
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+}
+
+.step-empty .btn {
+  margin-top: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. ETAPA 1 — SERVIÇOS
+   -------------------------------------------------------------------------- */
+.step-service__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.service-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  height: 100%;
+  padding: 0.9rem;
+  text-align: left;
+  border: 1px solid var(--color-outline-soft);
+  border-radius: var(--radius-md);
+  background: rgba(10, 10, 10, 0.5);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.service-option:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.service-option.is-selected {
+  border-color: var(--color-gold);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+.service-option__check {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  border: 1px solid var(--color-outline);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-surface);
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast);
+}
+
+.service-option.is-selected .service-option__check {
+  border-color: var(--color-gold);
+  background: var(--color-gold);
+}
+
+.service-option__info {
+  display: grid;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.service-option__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.service-option__top strong {
+  font-size: 0.86rem;
+}
+
+.service-option__tag {
+  padding: 0.12rem 0.4rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--color-gold);
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.service-option__short {
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.service-option__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+  font-size: 0.66rem;
+  color: var(--color-ink-muted);
+}
+
+.service-option__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.service-option__meta strong {
+  font-size: 0.82rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. ETAPA 2 — CALENDÁRIO
+   -------------------------------------------------------------------------- */
+.step-date__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.calendar {
+  padding: 1rem;
+  border: 1px solid var(--color-outline-soft);
+  border-radius: var(--radius-lg);
+  background: rgba(10, 10, 10, 0.55);
+}
+
+.calendar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.calendar__month {
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  text-align: center;
+}
+
+.calendar__month strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.calendar__month span {
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.calendar__nav {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-outline-soft);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  transition:
+    border-color var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.calendar__nav:hover:not(:disabled) {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+.calendar__nav:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.calendar__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+  margin-top: 1rem;
+  padding-bottom: 0.45rem;
+}
+
+.calendar__weekdays span {
+  text-align: center;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.3rem;
+}
+
+.calendar__empty {
+  aspect-ratio: 1;
+}
+
+.calendar__day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.calendar__day:hover:not(:disabled) {
+  border-color: var(--color-outline);
+  background: var(--color-surface-high);
+}
+
+.calendar__day:disabled {
+  color: rgba(179, 179, 179, 0.25);
+  cursor: not-allowed;
+  text-decoration: line-through;
+  text-decoration-color: rgba(179, 179, 179, 0.25);
+}
+
+.calendar__day.is-today {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.calendar__day.is-selected {
+  border-color: var(--color-gold);
+  background: linear-gradient(180deg, #ffffff, #ededed);
+  color: var(--color-surface);
+  font-weight: 800;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+  text-decoration: none;
+}
+
+.calendar__day.is-selected .calendar__day-dot {
+  background: var(--color-surface);
+}
+
+.calendar__day-dot {
+  position: absolute;
+  bottom: 5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-success);
+}
+
+.calendar__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(59, 59, 59, 0.5);
+  font-size: 0.6rem;
+  color: var(--color-ink-muted);
+}
+
+.calendar__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.calendar__legend-dot,
+.calendar__legend-today,
+.calendar__legend-closed {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.calendar__legend-dot {
+  background: var(--color-success);
+}
+
+.calendar__legend-today {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.calendar__legend-closed {
+  background: rgba(179, 179, 179, 0.22);
+}
+
+/* Painel lateral da etapa 2 */
+.step-date__aside {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.date-picked {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.15rem;
+}
+
+.date-picked__icon,
+.date-empty__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 0.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-gold);
+}
+
+.date-picked strong {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.date-picked__warning,
+.date-picked__ok {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+}
+
+.date-picked__warning {
+  color: var(--color-danger);
+}
+
+.date-picked__ok {
+  color: var(--color-success);
+}
+
+.date-empty {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.15rem;
+}
+
+.date-empty h3 {
+  font-size: 0.95rem;
+}
+
+.date-empty p {
+  font-size: 0.72rem;
+  color: var(--color-ink-muted);
+}
+
+.date-next {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.2rem 0.5rem;
+  align-items: center;
+  padding: 0.85rem 0.95rem;
+  text-align: left;
+  border: 1px dashed rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-ink);
+  transition:
+    border-color var(--duration-fast),
+    background-color var(--duration-fast);
+}
+
+.date-next:hover {
+  border-color: var(--color-gold);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.date-next span {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.date-next strong {
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.date-next > svg {
+  color: var(--color-gold);
+}
+
+/* --------------------------------------------------------------------------
+   7. ETAPA 3 — HORÁRIOS
+   -------------------------------------------------------------------------- */
+.time-periods {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.time-period {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-outline-soft);
+  border-radius: var(--radius-md);
+  background: rgba(10, 10, 10, 0.45);
+}
+
+.time-period__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.time-period__head h3 {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.time-period__head span {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+.time-period__slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.time-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 42px;
+  border: 1px solid var(--color-outline-soft);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition:
+    border-color var(--duration-fast),
+    background-color var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.time-slot__pros {
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
+}
+
+.time-slot:hover:not(:disabled) {
+  border-color: var(--color-gold);
+  color: var(--color-gold-light);
+}
+
+.time-slot:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.time-slot.is-selected {
+  border-color: var(--color-gold);
+  background: linear-gradient(180deg, #ffffff, #ededed);
+  color: var(--color-surface);
+  font-weight: 800;
+  box-shadow: 0 10px 22px -14px rgba(255, 255, 255, 0.8);
+}
+
+.time-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  font-size: 0.64rem;
+  color: var(--color-ink-muted);
+}
+
+.time-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.time-legend__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.time-legend__dot--free {
+  background: var(--color-success);
+}
+
+.time-legend__dot--busy {
+  background: rgba(179, 179, 179, 0.3);
+}
+
+.time-legend__dot--selected {
+  background: var(--color-gold);
+}
+
+.time-legend__change {
+  margin-left: auto;
+  color: var(--color-gold);
+}
+
+/* --------------------------------------------------------------------------
+   8. ETAPA 4 — DADOS
+   -------------------------------------------------------------------------- */
+.step-details__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.step-details__notes {
+  grid-column: 1 / -1;
+}
+
+.field__control {
+  position: relative;
+}
+
+.field__icon {
+  position: absolute;
+  top: 50%;
+  left: 0.9rem;
+  transform: translateY(-50%);
+  color: var(--color-ink-muted);
+  pointer-events: none;
+}
+
+.field__input--icon {
+  padding-left: 2.55rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. ETAPA 5 — RESUMO
+   -------------------------------------------------------------------------- */
+.step-review {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.review-block {
+  padding: 1rem 1.1rem;
+}
+
+.review-block__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.review-block__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-gold);
+}
+
+.review-block__head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.review-block__head h3 {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: 0.15rem;
+}
+
+.review-block__head p {
+  font-size: 0.8rem;
+  color: var(--color-ink);
+}
+
+.review-block__edit {
+  min-height: 34px;
+  padding-inline: 0.35rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.review-block__edit:hover {
+  color: var(--color-gold-light);
+}
+
+.review-block__services {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed rgba(59, 59, 59, 0.5);
+}
+
+.review-block__services li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.76rem;
+}
+
+.review-block__service-meta {
+  font-size: 0.68rem;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.review-block__hint {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+  font-size: 0.68rem;
+  color: var(--color-ink-muted);
+}
+
+.review-block__hint svg {
+  color: var(--color-gold);
+}
+
+.review-block__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed rgba(59, 59, 59, 0.5);
+}
+
+.review-block__facts dt {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: 0.15rem;
+}
+
+.review-block__facts dd {
+  font-size: 0.76rem;
+  overflow-wrap: anywhere;
+}
+
+.review-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+}
+
+.review-total > div {
+  display: grid;
+}
+
+.review-total span {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.review-total small {
+  font-size: 0.64rem;
+  color: var(--color-ink-muted);
+}
+
+.review-total > strong {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-gold-light);
+}
+
+/* --------------------------------------------------------------------------
+   10. RODAPÉ DO ASSISTENTE
+   -------------------------------------------------------------------------- */
+.booking-page__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-outline-soft);
+}
+
+.booking-page__footer-left,
+.booking-page__footer-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.booking-page__hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  flex: 1;
+  font-size: 0.7rem;
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+
+.booking-page__hint svg {
+  flex-shrink: 0;
+  color: var(--color-gold);
+}
+
+.booking-page__hint.is-ok {
+  color: var(--color-success);
+}
+
+.booking-page__hint.is-ok svg {
+  color: var(--color-success);
+}
+
+/* --------------------------------------------------------------------------
+   11. RESUMO LATERAL
+   -------------------------------------------------------------------------- */
+.booking-summary {
+  position: sticky;
+  top: calc(var(--header-height) + 1rem);
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.25rem;
+}
+
+.booking-summary__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.booking-summary__head .badge {
+  font-size: 0.56rem;
+  padding: 0.22rem 0.5rem;
+}
+
+.booking-summary__section {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-outline-soft);
+}
+
+.booking-summary__label {
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: 0.55rem;
+}
+
+.booking-summary__empty {
+  font-size: 0.72rem;
+  font-style: italic;
+  color: rgba(179, 179, 179, 0.6);
+}
+
+.booking-summary__services {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.booking-summary__services li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.76rem;
+}
+
+.booking-summary__services span {
+  display: grid;
+  line-height: 1.3;
+}
+
+.booking-summary__services small {
+  font-size: 0.62rem;
+  color: var(--color-ink-muted);
+}
+
+.booking-summary__services strong {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.booking-summary__row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-block: 0.18rem;
+  font-size: 0.72rem;
+  color: var(--color-ink-muted);
+}
+
+.booking-summary__row svg {
+  flex-shrink: 0;
+  color: var(--color-gold);
+}
+
+.booking-summary__total {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-outline-soft);
+}
+
+.booking-summary__total > span {
+  display: grid;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.booking-summary__total small {
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.booking-summary__total > strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-gold-light);
+}
+
+.booking-summary__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  font-size: 0.62rem;
+  color: var(--color-ink-muted);
+}
+
+.booking-summary__note svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--color-success);
+}
+
+.booking-summary__catalog {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  transition: color var(--duration-fast);
+}
+
+.booking-summary__catalog:hover {
+  color: var(--color-gold);
+}
+
+.booking-summary__catalog svg {
+  color: var(--color-gold);
+}
+
+.booking-summary__help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0.4rem 0.7rem;
+  border-top: 1px dashed rgba(59, 59, 59, 0.5);
+  padding-top: 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--color-whatsapp);
+}
+
+.booking-summary__help:hover {
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   12. RESPONSIVIDADE
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .booking-page__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 900px) {
+  .step-date__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-page__footer {
+    flex-wrap: wrap;
+  }
+
+  .booking-page__hint {
+    order: -1;
+    flex-basis: 100%;
+    text-align: left;
+    justify-content: flex-start;
+  }
+
+  .booking-page__footer-left,
+  .booking-page__footer-right {
+    flex: 1;
+  }
+
+  .booking-page__footer-right {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 720px) {
+  .stepper__label {
+    display: none;
+  }
+
+  .stepper__button {
+    gap: 0;
+  }
+
+  .stepper__line {
+    margin-inline: 0.35rem;
+  }
+
+  .step-service__grid,
+  .step-details__form {
+    grid-template-columns: 1fr;
+  }
+
+  .step-details__notes {
+    grid-column: auto;
+  }
+
+  .time-period__slots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .booking-page__step {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .booking-page__main {
+    padding: 0.9rem;
+  }
+
+  .stepper__number {
+    width: 27px;
+    height: 27px;
+    font-size: 0.64rem;
+  }
+
+  .time-period__slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .calendar {
+    padding: 0.7rem;
+  }
+
+  .calendar__grid {
+    gap: 0.2rem;
+  }
+
+  .calendar__day {
+    font-size: 0.72rem;
+    border-radius: 8px;
+  }
+
+  .calendar__legend {
+    font-size: 0.55rem;
+  }
+
+  .booking-page__footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .booking-page__footer-left .btn,
+  .booking-page__footer-right .btn {
+    width: 100%;
+  }
+
+  .booking-page__footer-left {
+    display: none;
+  }
+
+  .review-block__facts {
+    grid-template-columns: 1fr;
+  }
+}

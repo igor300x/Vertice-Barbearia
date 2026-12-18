@@ -1,0 +1,229 @@
+/* ==========================================================================
+   animations.css — MOVIMENTO COM PROPÓSITO
+   --------------------------------------------------------------------------
+   Animações são opcionais para quem tem "prefers-reduced-motion" ativado.
+   No fim do arquivo desligamos tudo para essas pessoas. Acessibilidade não é
+   um extra: é parte do produto.
+   ========================================================================== */
+
+/* Aparecer de baixo para cima, usado pelo componente <Reveal />.
+   A variável --reveal-delay permite criar uma "cascata" entre cartões. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Flutuação suave dos chips do hero (efeito "holograma"). */
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+/* Deslocamento lento das auroras coloridas do fundo. */
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.12);
+  }
+}
+
+/* Rotação infinita (anel orbital atrás da imagem do hero). */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Linha de "scanner" que desce sobre a imagem do hero. */
+@keyframes scan-line {
+  0% {
+    top: -10%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    top: 110%;
+    opacity: 0;
+  }
+}
+
+/* Ponto pulsante que indica "ao vivo" / disponibilidade. */
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 217, 217, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(217, 217, 217, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 217, 217, 0);
+  }
+}
+
+/* Brilho que atravessa textos dourados. */
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* Faixa de serviços rolando sem fim. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Entrada das páginas (título, painéis, modal). */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* "Sino" do ícone de sucesso na confirmação. */
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Digitação do chatbot (três pontinhos). */
+@keyframes typing-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Componente <Reveal />: começa invisível e ganha a classe --visible quando
+   entra na tela. A transição é feita por CSS; o React só liga/desliga a classe.
+   -------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+}
+
+.reveal--visible {
+  animation: reveal-up 700ms var(--ease-out) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+/* Entrada padrão de páginas internas.
+   Usamos "backwards" (e não "both") de propósito: assim a animação NÃO deixa
+   um `transform` aplicado no fim. Um `transform` residual faria o modal
+   (position: fixed) se posicionar em relação à página, e não à tela. */
+.page-enter {
+  animation: fade-up 500ms var(--ease-out) backwards;
+}
+
+/* --------------------------------------------------------------------------
+   Letras dos títulos (H1/H2) aparecendo em cascata — ver SplitLetters.jsx
+   Cada letra tem --i (posição no texto); o atraso cresce com --i.
+   -------------------------------------------------------------------------- */
+@keyframes letter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) rotate(3deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.split-letters__letter {
+  display: inline-block;
+  opacity: 0;
+}
+
+.split-letters__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.split-letters__space {
+  display: inline-block;
+  width: 0.28em;
+}
+
+.split-letters--visible .split-letters__letter {
+  animation: letter-rise 600ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+
+/* --------------------------------------------------------------------------
+   Acessibilidade: se a pessoa pediu menos movimento no sistema operacional,
+   removemos animações e transições. O conteúdo continua 100% acessível.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+  }
+
+  .reveal--visible {
+    animation: none;
+  }
+}

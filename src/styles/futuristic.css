@@ -1,0 +1,508 @@
+/* ==========================================================================
+   futuristic.css — DESIGN 3D, CORES VIVAS E FUTURÍSTICO
+   --------------------------------------------------------------------------
+   Substitui o tema preto e branco por um visual alto padrão com:
+   - Gradientes neon (ciano, magenta, roxo, amarelo)
+   - Efeitos 3D: profundidade, sombras longas, vidro (glassmorphism)
+   - Elementos flutuantes e brilhos (bloom)
+   - Tipografia moderna e ousada
+
+   MESMA ESTRUTURA REACT: todas as rotas e componentes continuam iguais.
+   Só muda a camada visual (CSS).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CORES VIVAS (substitui preto/branco por paleta futurística)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Cor principal / destaque: gradiente neon */
+  --color-accent: #00f2ff;          /* ciano neon */
+  --color-accent-soft: rgba(0, 242, 255, 0.35);
+  --color-accent-deep: #bc13fe;     /* magenta neon */
+  --color-accent-strong: #ffffff;
+
+  /* Apelidos antigos (mantidos para compatibilidade com componentes existentes) */
+  --color-gold: var(--color-accent);
+  --color-gold-light: var(--color-accent-soft);
+  --color-gold-deep: var(--color-accent-deep);
+  --color-gold-soft: var(--color-accent-strong);
+
+  /* Fundo: preto profundo com tom azulado (espaço profundo) */
+  --color-surface: #05050a;         /* fundo principal */
+  --color-surface-low: #0a0a12;     /* seções alternadas */
+  --color-surface-card: rgba(15, 15, 25, 0.6);   /* cartões vidro */
+  --color-surface-high: rgba(25, 25, 40, 0.7);   /* cartões em destaque */
+  --color-surface-deep: #020204;    /* fundo ainda mais escuro (profundidade) */
+
+  /* Texto */
+  --color-ink: #f8fafc;             /* texto principal (branco gelo) */
+  --color-ink-muted: #94a3b8;       /* texto secundário (cinza azulado claro) */
+  --color-outline: rgba(0, 242, 255, 0.35);   /* borda neon ciano */
+  --color-outline-soft: rgba(255, 255, 255, 0.08);
+
+  /* Cores semânticas adaptadas */
+  --color-whatsapp: #25d366;        /* verde WhatsApp vivo */
+  --color-whatsapp-deep: #128c7e;
+  --color-electric: #00f2ff;        /* ciano elétrico */
+  --color-success: #22c55e;         /* verde vivo */
+  --color-danger: #ff4d4d;          /* vermelho neon */
+
+  /* ------------------------------------------------------------------
+     1.1 TOKENS SEMÂNTICOS 3D / GRADIENTES
+     ------------------------------------------------------------------ */
+  --color-on-accent: #000000;       /* texto sobre cor de destaque */
+
+  /* Gradientes neon */
+  --gradient-accent: linear-gradient(135deg, #00f2ff 0%, #bc13fe 50%, #facc15 100%);
+  --gradient-accent-hover: linear-gradient(135deg, #00f2ff 0%, #bc13fe 100%);
+  --gradient-text: linear-gradient(135deg, #ffffff 0%, #00f2ff 40%, #bc13fe 70%, #ffffff 100%);
+  --gradient-deep: linear-gradient(180deg, #05050a 0%, #0a0a12 100%);
+  --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+
+  --color-glass: rgba(15, 15, 25, 0.45);   /* vidro escuro */
+  --hairline-bright: rgba(0, 242, 255, 0.5);
+  --hairline-dash: rgba(0, 242, 255, 0.25);
+
+  /* ------------------------------------------------------------------
+     2. TIPOGRAFIA MODERNA E PREMIUM
+     ------------------------------------------------------------------ */
+  --font-display: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+
+  --text-display: clamp(2.8rem, 7vw, 5rem);
+  --text-h1: clamp(2.2rem, 5vw, 3.5rem);
+  --text-h2: clamp(1.8rem, 4vw, 2.8rem);
+  --text-h3: clamp(1.3rem, 2.5vw, 1.6rem);
+  --text-lead: clamp(1rem, 1.8vw, 1.2rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.8rem;
+
+  /* ------------------------------------------------------------------
+     3. ESPAÇAMENTO
+     ------------------------------------------------------------------ */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-section: clamp(5rem, 10vw, 8rem);
+  --page-margin: clamp(1.5rem, 6vw, 3.5rem);
+
+  /* ------------------------------------------------------------------
+     4. FORMAS, SOMBRAS 3D E MOVIMENTO
+     ------------------------------------------------------------------ */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-xl: 48px;
+  --radius-pill: 999px;
+
+  --container: 1200px;
+  --header-height: 80px;
+
+  /* Sombras com profundidade 3D e luz colorida */
+  --shadow-card:
+    0 1px 3px rgba(0, 0, 0, 0.5),
+    0 10px 40px -10px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(0, 242, 255, 0.15);
+  --shadow-glow: 0 0 60px rgba(0, 242, 255, 0.35);
+  --shadow-glow-magenta: 0 0 60px rgba(188, 19, 254, 0.35);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --shadow-button: 0 0 30px rgba(0, 242, 255, 0.4);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 500ms;
+  --duration-hover: 150ms; /* hover dos botões: rápido e direto */
+
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   2. EFEITOS 3D / UTILITÁRIOS FUTURÍSTICOS
+   -------------------------------------------------------------------------- */
+
+/* Brilho de neon ao redor de elementos */
+.neon-glow {
+  position: relative;
+}
+.neon-glow::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  background: var(--gradient-accent);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+  z-index: -1;
+  filter: blur(12px);
+}
+.neon-glow:hover::after {
+  opacity: 0.6;
+}
+
+/* Cartão com vidro e borda neon 3D */
+.card-3d {
+  position: relative;
+  background: var(--color-surface-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+.card-3d:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow:
+    var(--shadow-card),
+    var(--shadow-glow);
+}
+
+/* Texto com gradiente animado */
+.text-neon {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% auto;
+  animation: neon-shift 4s ease infinite;
+}
+
+@keyframes neon-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Seção com fundo profundo e brilho radial */
+.section-deep {
+  position: relative;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.section-deep::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(0, 242, 255, 0.15) 0%, transparent 70%);
+  transform: translateX(-50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Botão futurístico 3D */
+.btn-futuro {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 2rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--shadow-button);
+  transition:
+    transform var(--duration-hover) var(--ease-spring),
+    box-shadow var(--duration-hover) var(--ease-out);
+}
+.btn-futuro:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 40px rgba(0, 242, 255, 0.6);
+}
+.btn-futuro:active {
+  transform: scale(0.96);
+}
+
+/* Efeito de profundidade para elementos flutuantes */
+.float-3d {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Linha de brilho diagonal */
+.scan-line {
+  position: relative;
+  overflow: hidden;
+}
+.scan-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.06),
+    transparent
+  );
+  animation: scan 3s linear infinite;
+}
+@keyframes scan {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* --------------------------------------------------------------------------
+   NAVBAR VIVA — preto profundo + aurora ciano/magenta (todas as páginas)
+   --------------------------------------------------------------------------
+   Bases do estudo em aiforui.dev/skills (Emil Kowalski):
+   - uma única ação clara por elemento (o menu não compete com o CTA);
+   - contraste alto com camadas de luz, não com mais texto;
+   - feedback de interação sem "piscar": transições longas e suaves;
+   - o texto nunca muda de cor no hover (pedido do cliente);
+   - performance: só background, box-shadow, opacity e transform.
+   -------------------------------------------------------------------------- */
+
+/* Vidro preto profundo com toque azul-marinho (alto padrão, sóbrio) */
+.site-header {
+  background:
+    radial-gradient(60rem 18rem at 5% -60%, rgba(10, 20, 40, 0.35), transparent 65%),
+    radial-gradient(50rem 16rem at 95% -70%, rgba(5, 15, 35, 0.3), transparent 65%),
+    linear-gradient(105deg, #03050a 0%, #060a14 35%, #0a0f1e 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 22px 50px -38px rgba(0, 0, 0, 1);
+  transition:
+    background-color var(--duration-slow) var(--ease-out),
+    box-shadow var(--duration-slow) var(--ease-out);
+}
+
+/* Sem bloom colorido */
+.site-header::after { display: none; }
+
+/* Ao rolar: ainda mais denso, sem cor extra, sem linha */
+.site-header--scrolled {
+  background:
+    radial-gradient(55rem 17rem at 5% -50%, rgba(8, 18, 38, 0.45), transparent 65%),
+    radial-gradient(48rem 15rem at 95% -60%, rgba(4, 12, 30, 0.4), transparent 65%),
+    linear-gradient(105deg, #020408 0%, #050810 35%, #080c18 100%);
+  border-bottom: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 26px 60px -34px rgba(0, 0, 0, 1);
+}
+
+/* Menu sem moldura: apenas o fundo do cabeçalho desenha o visual */
+.site-nav {
+  gap: 0.15rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.site-nav__link {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--color-ink) !important;
+  border-radius: 0;
+  min-height: 44px;
+  padding: 0 0.95rem;
+  transition: none !important;
+}
+
+/* Hover: nenhum contorno, nenhum fundo — o texto também não muda de cor */
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+  color: var(--color-ink) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Aba ativa: apenas o traço em gradiente, sem caixa e sem raio */
+.site-nav__link.is-active {
+  color: var(--color-ink) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.site-nav__link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  transform: translateX(-50%);
+  border-radius: 0;
+  background: var(--color-ink);
+  box-shadow: none;
+}
+
+/* CTA do cabeçalho: gradiente sóbrio (azul-marinho → grafite), sem halo colorido */
+.site-header__cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0b1422 0%, #0e1a2e 50%, #0a121c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 28px -14px rgba(0, 0, 0, 0.9);
+}
+
+.site-header__cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+
+.site-header__cta:hover::after {
+  left: 120%;
+  transition: left 200ms var(--ease-out);
+}
+
+.site-header__cta:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* Botão do menu mobile: sóbrio, sem neon */
+.menu-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  color: var(--color-ink) !important;
+}
+
+.menu-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Menu mobile: mesmo preto/azul-marinho, sem aurora colorida */
+.mobile-menu {
+  background:
+    radial-gradient(40rem 14rem at 20% 0%, rgba(10, 20, 40, 0.3), transparent 70%),
+    radial-gradient(40rem 14rem at 90% 0%, rgba(5, 15, 35, 0.25), transparent 70%),
+    linear-gradient(180deg, #03050a 0%, #060a14 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mobile-menu__link {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--color-ink) !important;
+  border-radius: 0;
+  border-bottom: none;
+  padding: 0 0.9rem;
+  transition: none !important;
+}
+
+.mobile-menu__link:hover,
+.mobile-menu__link:focus-visible {
+  color: var(--color-ink) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.mobile-menu__link.is-active {
+  color: var(--color-ink) !important;
+  background: transparent !important;
+  box-shadow: inset 3px 0 0 var(--color-ink) !important;
+}
+
+/* --------------------------------------------------------------------------
+   LOGO: ao passar o mouse, a imagem aumenta de tamanho (devagar)
+   -------------------------------------------------------------------------- */
+.brand__mark {
+  transition: transform var(--duration-hover) var(--ease-out) !important;
+  will-change: transform;
+}
+
+.brand:hover .brand__mark,
+.brand__mark:hover {
+  transform: scale(1.18);
+}
+
+/* --------------------------------------------------------------------------
+   BOTÕES (site inteiro): efeitos de hover rápidos e diretos
+   -------------------------------------------------------------------------- */
+button,
+.btn,
+a.btn,
+.social-link,
+.chip,
+.menu-toggle,
+.chatbot__toggle,
+.chatbot__chip,
+.chatbot__send,
+.service-card__book,
+.service-card__details,
+.time-slot,
+.calendar__day,
+.stepper__button,
+.site-footer__top-link {
+  transition-duration: 150ms !important;
+  transition-timing-function: var(--ease-out) !important;
+}
+
+/* --------------------------------------------------------------------------
+   CHATBOT x "REDUZIR MOVIMENTO": o botão de acesso mantém as animações
+   de clique (abrir/fechar) e de troca de ícone no scroll em qualquer
+   aparelho — inclusive no celular e com reduzir movimento ativo.
+   (animations.css zera todas as animações nesse modo; aqui restauramos
+   só as do botão do assistente, como já acontece com o hover da logo.)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .chatbot__toggle:not(.is-open) {
+    animation: chatbot-pulse 3s ease-in-out infinite !important;
+  }
+
+  .chatbot__toggle.is-open .chatbot__icon {
+    animation: chatbot-icon-open 400ms var(--ease-spring) forwards !important;
+  }
+
+  .chatbot__toggle:not(.is-open) .chatbot__icon {
+    animation: chatbot-icon-close 400ms var(--ease-spring) forwards !important;
+  }
+
+  .chatbot__toggle.has-scroll-icon.icon-changing .chatbot__icon {
+    animation: chatbot-icon-scroll-change 500ms var(--ease-spring) forwards !important;
+  }
+
+  .chatbot__ping {
+    animation: chatbot-ping-pulse 2s ease-in-out infinite !important;
+  }
+}

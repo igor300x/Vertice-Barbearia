@@ -1,0 +1,1116 @@
+/* ==========================================================================
+   home.css — HERO FUTURISTA E SEÇÕES DA PÁGINA INICIAL
+   --------------------------------------------------------------------------
+   Tudo é CSS puro: auroras, grade em perspectiva, anéis orbitais e chips
+   flutuantes. Nenhuma biblioteca de animação é necessária.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. HERO
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  isolation: isolate; /* mantém as camadas de fundo presas ao hero */
+  display: flex;
+  flex-direction: column;
+  /* O herói ocupa a tela inteira logo abaixo do cabeçalho. */
+  min-height: calc(100svh - var(--header-height));
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-outline-soft);
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Vídeo de fundo em tela cheia: SEM escurecimento — cores naturais
+   e vivas, como no arquivo original. */
+.hero__video {
+  filter: saturate(1.12);
+}
+
+/* Camada de fundo completa, atrás do conteúdo (-1). */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Foto de fundo: cobre o herói inteiro, como pede o layout de referência.
+   object-fit: cover faz a imagem preencher sem distorcer. */
+.hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  /* Sem escurecimento: só um toque de saturação para a cor viva. */
+  filter: saturate(1.12);
+  transform: scale(1.02);
+}
+
+/* Véu leve em degradê: só um apoio atrás das palavras à esquerda e na
+   base, sem escurecer o vídeo — o salão aparece com brilho natural. */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 5, 10, 0.72) 0%,
+      rgba(5, 5, 10, 0.52) 34%,
+      rgba(5, 5, 10, 0.16) 62%,
+      rgba(5, 5, 10, 0) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 5, 10, 0.5) 0%,
+      rgba(5, 5, 10, 0) 30%,
+      rgba(5, 5, 10, 0) 62%,
+      rgba(5, 5, 10, 0.72) 100%
+    );
+}
+
+/* Auroras: manchas de luz desfocadas que se movem lentamente. */
+.hero__aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.18;
+  animation: aurora-drift 20s ease-in-out infinite;
+}
+
+.hero__aurora--gold {
+  width: 46rem;
+  height: 34rem;
+  top: -16%;
+  left: -14%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55), transparent 65%);
+}
+
+.hero__aurora--blue {
+  width: 40rem;
+  height: 30rem;
+  top: -10%;
+  right: -12%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.35), transparent 65%);
+  animation-delay: -7s;
+}
+
+/* Grade em perspectiva: dá a sensação de "espaço digital". */
+.hero__grid {
+  position: absolute;
+  inset: -20% -10% 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(700px) rotateX(14deg) scale(1.12);
+  transform-origin: 50% 0;
+  opacity: 0.32;
+  /* A máscara faz a grade desaparecer nas bordas. */
+  -webkit-mask-image: radial-gradient(70% 65% at 62% 22%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(70% 65% at 62% 22%, #000 0%, transparent 78%);
+}
+
+/* Foco de luz suave atrás da imagem. */
+.hero__spotlight {
+  position: absolute;
+  top: 4%;
+  right: 2%;
+  width: 48rem;
+  height: 48rem;
+  background: conic-gradient(
+    from 200deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.14) 70deg,
+    transparent 150deg
+  );
+  filter: blur(50px);
+  opacity: 0.8;
+}
+
+/* Textura de pontos bem discreta. */
+.hero__noise {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 4px 4px;
+  opacity: 0.18;
+  -webkit-mask-image: radial-gradient(60% 50% at 50% 40%, #000, transparent 85%);
+  mask-image: radial-gradient(60% 50% at 50% 40%, #000, transparent 85%);
+}
+
+/* Layout de duas colunas do hero. */
+.hero__inner {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  align-content: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.hero__content {
+  display: grid;
+  justify-items: start;
+  gap: 0;
+}
+
+.hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Bolinha neutra usada quando a barbearia está fechada. */
+.hero__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-ink-muted);
+  flex-shrink: 0;
+}
+
+.hero__title {
+  margin-top: 0.8rem;
+  font-size: var(--text-display);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  max-width: 15ch;
+  /* Única exceção à regra "sem sombra": aqui o texto está sobre uma foto. */
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+
+.hero__word {
+  display: inline-block;
+  /* A palavra muda de largura; a transição suaviza o salto. */
+  transition: opacity var(--duration-base) var(--ease-out);
+  animation: fade-up 450ms var(--ease-out) both;
+}
+
+
+.hero__title-dot {
+  color: var(--color-gold);
+}
+
+.hero__lead {
+  margin-top: 0.9rem;
+  max-width: 37rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 5rem;
+}
+
+/* Linha de provas rápidas (nota, tradição, status). */
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.2rem;
+  font-size: 0.76rem;
+  color: var(--color-ink-muted);
+}
+
+.hero__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hero__meta-item svg {
+  color: var(--color-gold);
+}
+
+.hero__meta-item strong {
+  font-size: 0.8rem;
+}
+
+.hero__meta-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--color-outline);
+}
+
+/* Indicador de rolagem. */
+.hero__scroll {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  margin-inline: auto;
+  padding-bottom: 1.25rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(179, 179, 179, 0.65);
+  transition: color var(--duration-fast);
+}
+
+.hero__scroll:hover {
+  color: var(--color-gold);
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(180deg, transparent, var(--color-gold));
+}
+
+/* Linha inferior com endereço/horário. */
+
+
+/* --------------------------------------------------------------------------
+   2. FAIXA INFINITA (MARQUEE)
+   --------------------------------------------------------------------------
+   Esta faixa é o primeiro bloco BRANCO do site: um respiro de contraste entre
+   o hero escuro e a faixa de números. É o mesmo truque visual das páginas
+   de produto da Apple — alternar superfícies para guiar o olhar.
+   -------------------------------------------------------------------------- */
+.marquee {
+  overflow: hidden;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  color: #0a0a0a;
+  padding-block: 0.95rem;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding-inline: 1.6rem;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(10, 10, 10, 0.62);
+}
+
+.marquee__star {
+  font-size: 0.6rem;
+  color: #0a0a0a;
+}
+
+/* --------------------------------------------------------------------------
+   3. FAIXA DE ESTATÍSTICAS
+   -------------------------------------------------------------------------- */
+.stats-band {
+  border-bottom: 1px solid var(--color-outline-soft);
+  background:
+    radial-gradient(30rem 14rem at 50% 0%, rgba(255, 255, 255, 0.08), transparent 70%),
+    var(--color-surface-low);
+}
+
+.stats-band__inner {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stats-band__item {
+  display: grid;
+  gap: 0.2rem;
+  padding: clamp(1.5rem, 4vw, 2.4rem) 1rem;
+  border-left: 1px solid var(--color-outline-soft);
+  text-align: center;
+}
+
+.stats-band__item:first-child {
+  border-left: 0;
+}
+
+.stats-band__value {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.8vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.stats-band__suffix {
+  margin-left: 0.1em;
+  font-size: 0.55em;
+  color: var(--color-gold);
+}
+
+.stats-band__label {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   4. VITRINE DE SERVIÇOS
+   -------------------------------------------------------------------------- */
+.signature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.signature-card {
+  position: relative;
+  display: block;
+  height: 100%;
+  min-height: 23rem;
+  overflow: hidden;
+  border: 1px solid var(--color-outline-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.signature-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow:
+    var(--shadow-card),
+    0 0 40px -18px rgba(255, 255, 255, 0.6);
+}
+
+.signature-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-out);
+}
+
+.signature-card:hover .signature-card__image {
+  transform: scale(1.06);
+}
+
+.signature-card__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 5, 5, 0.05) 18%,
+    rgba(5, 5, 5, 0.55) 58%,
+    rgba(5, 5, 5, 0.96) 100%
+  );
+}
+
+.signature-card__index {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.signature-card__tag {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  padding: 0.28rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-gold);
+  color: var(--color-surface);
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.signature-card__body {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.1rem;
+}
+
+.signature-card__category {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.signature-card__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.signature-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.7rem;
+  color: var(--color-ink-muted);
+}
+
+.signature-card__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.signature-card__meta strong {
+  font-size: 0.9rem;
+}
+
+.signature-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  transition: gap var(--duration-fast) var(--ease-out);
+}
+
+.signature-card:hover .signature-card__cta {
+  gap: 0.55rem;
+  color: var(--color-gold-light);
+}
+
+.signature-note {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+  padding: 0.9rem 1.15rem;
+  border: 1px dashed var(--hairline-dash);
+  border-radius: var(--radius-md);
+  font-size: 0.76rem;
+  color: var(--color-ink-muted);
+}
+
+.signature-note svg {
+  flex-shrink: 0;
+  color: var(--color-gold);
+}
+
+.signature-note a {
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+.signature-note a:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   5. COMO FUNCIONA
+   -------------------------------------------------------------------------- */
+.how__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.how__card-wrap {
+  height: 100%;
+}
+
+.how__card {
+  position: relative;
+  height: 100%;
+  padding: 1.6rem;
+  overflow: hidden;
+  border: 1px solid var(--color-outline-soft);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-card), var(--shadow-inset);
+}
+
+.how__number {
+  position: absolute;
+  top: 0.6rem;
+  right: 1rem;
+  font-family: var(--font-display);
+  font-size: 3.1rem;
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.12);
+}
+
+.how__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  margin-bottom: 1.2rem;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-high);
+  color: var(--color-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.how__card h3 {
+  margin-bottom: 0.45rem;
+  font-size: 1.12rem;
+}
+
+.how__card p {
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+}
+
+.how__connector {
+  position: absolute;
+  top: 3.3rem;
+  right: -1.1rem;
+  width: 1.2rem;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.5), transparent);
+}
+
+.how__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.how__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--color-ink-muted);
+}
+
+.how__hint svg {
+  color: var(--color-success);
+}
+
+/* --------------------------------------------------------------------------
+   6. SOBRE (PRÉVIA)
+   -------------------------------------------------------------------------- */
+.about-preview__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.about-preview__media {
+  position: relative;
+  min-height: clamp(24rem, 40vw, 34rem);
+}
+
+.about-preview__photo {
+  overflow: hidden;
+  border: 1px solid var(--color-outline-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.about-preview__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-preview__photo--main {
+  position: absolute;
+  inset: 0 14% 12% 0;
+}
+
+/* Foto grande (recepção): mantém balcão ao centro e sofás à esquerda */
+.about-preview__photo--main img {
+  object-position: 42% center;
+}
+
+/* Foto pequena (lounge): mantém sofás/mesa à esquerda no recorte 4:3 */
+.about-preview__photo--small img {
+  object-position: 40% center;
+}
+
+.about-preview__photo--small {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 52%;
+  aspect-ratio: 4 / 3;
+  border: 4px solid var(--color-surface);
+}
+
+.about-preview__floating {
+  position: absolute;
+  left: -1rem;
+  bottom: 22%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--color-outline);
+  border-radius: 12px;
+  background: rgba(10, 10, 10, 0.9);
+  box-shadow: 0 18px 36px -18px #000;
+  backdrop-filter: blur(10px);
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+.about-preview__floating svg {
+  color: var(--color-gold);
+}
+
+.about-preview__floating div {
+  display: grid;
+  line-height: 1.3;
+}
+
+.about-preview__floating strong {
+  font-size: 0.72rem;
+}
+
+.about-preview__floating small {
+  font-size: 0.62rem;
+  color: var(--color-ink-muted);
+}
+
+.about-preview__values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.value-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.value-item__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-gold);
+}
+
+.value-item h3 {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-bottom: 0.2rem;
+}
+
+.value-item p {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.about-preview__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. CTA FINAL
+   -------------------------------------------------------------------------- */
+.final-cta__panel {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.75rem, 5vw, 3.5rem);
+}
+
+.final-cta__glow {
+  position: absolute;
+  top: -60%;
+  right: -12%;
+  width: 38rem;
+  height: 38rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent 65%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.final-cta__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.5;
+  -webkit-mask-image: radial-gradient(70% 80% at 80% 20%, #000, transparent 80%);
+  mask-image: radial-gradient(70% 80% at 80% 20%, #000, transparent 80%);
+  pointer-events: none;
+}
+
+.final-cta__content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+}
+
+.final-cta__content h2 {
+  margin: 0.9rem 0 0.9rem;
+  max-width: 20ch;
+}
+
+.final-cta__content .lead {
+  max-width: 44ch;
+}
+
+.final-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.final-cta__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.4rem;
+  margin-top: 1.75rem;
+  padding-top: 1.1rem;
+  border-top: 1px dashed var(--hairline-dash);
+  font-size: 0.7rem;
+  color: var(--color-ink-muted);
+}
+
+.final-cta__foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.final-cta__foot svg {
+  color: var(--color-gold);
+}
+
+.final-cta__aside {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+}
+
+.final-cta__slot {
+  display: grid;
+  gap: 0.3rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.final-cta__slot-label {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.final-cta__slot strong {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.final-cta__slot-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.66rem;
+  color: var(--color-success);
+}
+
+.final-cta__list {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  color: var(--color-ink-muted);
+}
+
+.final-cta__list li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.final-cta__list svg {
+  color: var(--color-success);
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   9. RESPONSIVIDADE
+   -------------------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .signature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .signature-card {
+    min-height: 21rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  /* Hero travado na altura da tela no mobile: título em cima,
+     botões e informações empurrados para o pé (ver .hero__actions). */
+  .hero {
+    height: calc(100svh - var(--header-height));
+  }
+
+  .hero__inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    align-items: stretch;
+    align-content: stretch;
+    text-align: center;
+    padding-bottom: 1.75rem;
+  }
+
+  /* Sem escurecimento no mobile também: só um apoio levíssimo no topo
+     e na base; a leitura fica por conta da sombra do texto. */
+  .hero__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(5, 5, 10, 0.48) 0%,
+      rgba(5, 5, 10, 0) 32%,
+      rgba(5, 5, 10, 0) 64%,
+      rgba(5, 5, 10, 0.6) 100%
+    );
+  }
+
+  .hero__badges,
+  .hero__meta {
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6);
+  }
+
+  .hero__title {
+    text-shadow:
+      0 2px 18px rgba(0, 0, 0, 0.65),
+      0 0 3px rgba(0, 0, 0, 0.4);
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    order: 1;
+  }
+
+  /* margin-top:auto = o espaço que sobra fica ACIMA dos botões,
+     prendendo botões + informações junto ao pé do hero. */
+  .hero__actions {
+    margin-top: auto;
+  }
+
+  /* Título bem maior no mobile: ocupa o espaço vazio do meio da tela. */
+  .hero__title {
+    max-width: 16ch;
+    font-size: clamp(3.1rem, 12vw, 4.6rem);
+    line-height: 1.04;
+  }
+
+  .hero__meta {
+    font-size: 0.95rem;
+  }
+
+  .hero__meta-item strong {
+    font-size: 1rem;
+  }
+
+  .hero__lead {
+    max-width: 42rem;
+  }
+
+  .hero__actions,
+  .hero__meta {
+    justify-content: center;
+  }
+
+  .about-preview__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-preview__media {
+    min-height: 24rem;
+    max-width: 34rem;
+    width: 100%;
+  }
+
+  .how__connector {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .how__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .final-cta__panel {
+    grid-template-columns: 1fr;
+  }
+
+  .final-cta__aside {
+    align-content: start;
+  }
+}
+
+@media (max-width: 760px) {
+  .stats-band__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats-band__item:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .stats-band__item:nth-child(n + 3) {
+    border-top: 1px solid var(--color-outline-soft);
+  }
+
+  /* Mobile: vitrine em 2 colunas; o restante da página segue abaixo. */
+  .signature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .signature-card {
+    min-height: 15rem;
+  }
+
+  .signature-card__body {
+    padding: 0.65rem;
+    gap: 0.25rem;
+  }
+
+  .signature-card__index {
+    top: 0.6rem;
+    left: 0.6rem;
+    font-size: 0.7rem;
+  }
+
+  .signature-card__tag {
+    top: 0.55rem;
+    right: 0.55rem;
+    font-size: 0.45rem;
+    padding: 0.2rem 0.45rem;
+  }
+
+  .signature-card__title {
+    font-size: 0.85rem;
+  }
+
+  .signature-card__meta {
+    font-size: 0.6rem;
+  }
+
+  .signature-card__meta strong {
+    font-size: 0.75rem;
+  }
+
+  .signature-card__cta {
+    font-size: 0.55rem;
+  }
+
+  .about-preview__values {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero__meta-divider {
+    display: none;
+  }
+
+  .hero__meta {
+    gap: 0.55rem 1rem;
+  }
+
+  .about-preview__photo--main {
+    inset: 0 8% 16% 0;
+  }
+
+  .about-preview__floating {
+    left: 0;
+    bottom: 6%;
+  }
+
+  .final-cta__actions .btn {
+    width: 100%;
+  }
+
+  .hero__actions,
+  .final-cta__actions {
+    width: 100%;
+  }
+
+  /* Botões do hero no mobile: largura só até o texto (nada de tela cheia).
+     A posição no pé da tela vem do margin-top:auto da faixa de 1024px. */
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__actions .btn {
+    width: auto;
+    max-width: 100%;
+    padding-inline: 1.25rem;
+    font-size: 0.72rem;
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Vértice Barbearia">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00F2FF"/>
+      <stop offset="0.55" stop-color="#BC13FE"/>
+      <stop offset="1" stop-color="#FACC15"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="30" fill="#05050A" stroke="url(#g)" stroke-width="3"/>
+  <rect x="9" y="9" width="110" height="110" rx="24" fill="none" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <path d="M28 36h19l17 38 17-38h19L72 94H56L28 36z" fill="url(#g)"/>
+</svg>

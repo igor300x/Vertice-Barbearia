@@ -1,0 +1,132 @@
+/* ==========================================================================
+   tokens.css — AS "REGRAS DO JOGO" VISUAL DO PROJETO
+   --------------------------------------------------------------------------
+   Aqui ficam as variáveis CSS (custom properties). Pense nelas como um
+   "design system": mudamos a cor em UM lugar e o site inteiro acompanha.
+
+   CONCEITO RELACIONADO: composição e reutilização. No React, assim como
+   dividimos a tela em componentes, dividimos o visual em tokens. Isso evita
+   "números mágicos" espalhados pelo código (boa prática de Clean Code).
+
+   TEMA ATUAL: "Editorial Noir" — preto, branco e cinzas, com tipografia
+   grande e contrastes fortes. É o clássico preto e branco das revistas de
+   moda: luxuoso sem depender de dourado.
+
+   NOVIDADE (inspirada na Apple): o site alterna blocos PRETOS e BRANCOS.
+   O preto abre e fecha a página; o branco aparece no meio para destacar
+   seções específicas (vitrine de serviços, a casa, catálogo). Assim o
+   contraste vira parte da narrativa, não só uma escolha de cor.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------
+     1. CORES DA MARCA (preto, branco e escala de cinza)
+     ------------------------------------------------------------------ */
+  --color-accent: #f5f5f5; /* cor principal: botões, destaques, foco */
+  --color-accent-soft: #ffffff; /* brilho para gradientes e hover */
+  --color-accent-deep: #8f8f8f; /* sombra dos botões claros */
+  --color-accent-strong: #ffffff; /* texto sobre fundos escuros */
+
+  /* Apelidos antigos. Vários arquivos ainda usam estes nomes; eles apontam
+     para os novos tokens, então mudar o tema continua sendo editar 1 lugar. */
+  --color-gold: var(--color-accent);
+  --color-gold-light: var(--color-accent-soft);
+  --color-gold-deep: var(--color-accent-deep);
+  --color-gold-soft: var(--color-accent-strong);
+
+  --color-surface: #0a0a0a; /* fundo principal (preto profundo) */
+  --color-surface-low: #0f0f0f; /* seções alternadas */
+  --color-surface-card: #141414; /* cartões */
+  --color-surface-high: #1d1d1d; /* cartões em destaque / inputs */
+  --color-surface-deep: #050505; /* fundo ainda mais escuro (profundidade) */
+
+  --color-ink: #f7f7f7; /* texto principal (branco suave) */
+  --color-ink-muted: #a8a8a8; /* texto secundário (cinza médio) */
+  --color-outline: #3a3a3a; /* bordas visíveis */
+  --color-outline-soft: #242424; /* bordas discretas */
+
+  --color-whatsapp: #f5f5f5; /* WhatsApp também segue o preto e branco */
+  --color-whatsapp-deep: #8f8f8f;
+  --color-electric: #e8e8e8; /* antigo azul "tecnológico": agora branco */
+  --color-success: #d9d9d9; /* "ao vivo" em cinza claro */
+  --color-danger: #ff8f8f; /* mantido avermelhado só para erros de formulário */
+
+  /* ------------------------------------------------------------------
+     1.1 TOKENS SEMÂNTICOS (usados pelos temas claro e escuro)
+     ------------------------------------------------------------------
+     Em vez de escrever "#fff" no botão, escrevemos "var(--gradient-accent)".
+     O tema claro troca só o valor do token — o componente não muda.
+     ------------------------------------------------------------------ */
+  --color-on-accent: #0a0a0a; /* texto sobre a cor de destaque */
+  --gradient-accent: linear-gradient(180deg, #ffffff 0%, #ececec 100%);
+  --gradient-accent-hover: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+  --gradient-text: linear-gradient(100deg, #ffffff 0%, #ededed 38%, #ffffff 62%, #c4c4c4 100%);
+  --color-glass: rgba(10, 10, 10, 0.6); /* fundo translúcido de chips/badges */
+  --hairline-bright: rgba(255, 255, 255, 0.65); /* fio de luz no topo dos cartões */
+  --hairline-dash: rgba(59, 59, 59, 0.5); /* linhas tracejadas */
+
+  /* ------------------------------------------------------------------
+     2. TIPOGRAFIA
+     ------------------------------------------------------------------
+     Títulos em sans-serif (mesma família do texto, como na Apple) com
+     "tracking" apertado. A serifada Fraunces fica como assinatura da marca.
+     ------------------------------------------------------------------ */
+  --font-display: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+
+  --text-display: clamp(3rem, 7.2vw, 5.5rem);
+  --text-h1: clamp(2.4rem, 5vw, 3.9rem);
+  --text-h2: clamp(1.9rem, 3.6vw, 2.9rem);
+  --text-h3: clamp(1.25rem, 2vw, 1.6rem);
+  --text-lead: clamp(1rem, 1.4vw, 1.125rem);
+  --text-body: 0.95rem;
+  --text-small: 0.8125rem;
+  --text-label: 0.75rem;
+
+  /* ------------------------------------------------------------------
+     3. ESPAÇAMENTO (ritmo de 8px)
+     ------------------------------------------------------------------ */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-section: clamp(4rem, 9vw, 7rem);
+  --page-margin: clamp(1.25rem, 5vw, 3rem);
+
+  /* ------------------------------------------------------------------
+     4. FORMAS, SOMBRAS E MOVIMENTO
+     ------------------------------------------------------------------
+     Cantos arredondados (10–20px) e transições curvas e suaves: a mesma
+     linguagem de "vidro" dos produtos da Apple. Botões e chips são pílulas.
+     ------------------------------------------------------------------ */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  --container: 1200px;
+  --header-height: 76px;
+
+  --shadow-card:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 24px 60px -32px rgba(0, 0, 0, 0.95);
+  --shadow-gold: 0 18px 50px -18px rgba(255, 255, 255, 0.18);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-button: 0 10px 24px -14px rgba(0, 0, 0, 0.9);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 500ms;
+
+  /* Cor de seleção de texto e esquema de cores nativo (inputs, scrollbar). */
+  color-scheme: dark;
+}

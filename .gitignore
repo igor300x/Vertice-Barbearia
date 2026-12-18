@@ -1,0 +1,22 @@
+# Dependências e arquivos gerados por ferramentas
+node_modules
+dist
+dist-ssr
+.vite
+
+# Arquivos locais do editor / sistema operacional
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.local
+
+.vercel
+.env*

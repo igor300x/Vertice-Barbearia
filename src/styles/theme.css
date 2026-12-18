@@ -1,0 +1,225 @@
+/* ==========================================================================
+   theme.css — BLOCOS CLAROS E ESCUROS (o "ritmo" visual do site)
+   --------------------------------------------------------------------------
+   A ideia é simples: o site alterna seções PRETAS e BRANCAS.
+
+   - Preto: hero, estatísticas, "como funciona", depoimentos e rodapé.
+   - Branco: vitrine de serviços, "a casa", catálogo.
+
+   COMO FUNCIONA (conceito importante de CSS):
+   variáveis CSS são herdadas. Quando aplicamos a classe `.theme-light` em uma
+   seção, todos os tokens (`--color-surface`, `--color-ink`, etc.) mudam
+   SOMENTE dentro dela. Os componentes não precisam saber em qual tema estão:
+   continuam usando `var(--color-ink)` e a cor certa aparece sozinha.
+
+   `.theme-dark` existe para o caso inverso: um cartão escuro dentro de uma
+   seção clara (o painel do CTA final, por exemplo).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TEMA ESCURO (o padrão do site, repetido como classe para uso aninhado)
+   -------------------------------------------------------------------------- */
+.theme-dark {
+  color-scheme: dark;
+
+  --color-accent: #f5f5f5;
+  --color-accent-soft: #ffffff;
+  --color-accent-deep: #8f8f8f;
+  --color-accent-strong: #ffffff;
+
+  /* Apelidos antigos redefinidos aqui: como são declarados no :root, eles
+     "congelam" o valor antigo. Redefinir garante que o tema aninhado funcione. */
+  --color-gold: #f5f5f5;
+  --color-gold-light: #ffffff;
+  --color-gold-deep: #8f8f8f;
+  --color-gold-soft: #ffffff;
+
+  --color-surface: #0a0a0a;
+  --color-surface-low: #0f0f0f;
+  --color-surface-card: #141414;
+  --color-surface-high: #1d1d1d;
+  --color-surface-deep: #050505;
+
+  --color-ink: #f7f7f7;
+  --color-ink-muted: #a8a8a8;
+  --color-outline: #3a3a3a;
+  --color-outline-soft: #242424;
+
+  --color-success: #d9d9d9;
+  --color-whatsapp: #f5f5f5;
+  --color-whatsapp-deep: #8f8f8f;
+  --color-electric: #e8e8e8;
+  --color-on-accent: #0a0a0a;
+  --color-glass: rgba(10, 10, 10, 0.6);
+  --gradient-accent: linear-gradient(180deg, #ffffff 0%, #ececec 100%);
+  --gradient-accent-hover: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+  --gradient-text: linear-gradient(100deg, #ffffff 0%, #ededed 38%, #ffffff 62%, #c4c4c4 100%);
+  --hairline-bright: rgba(255, 255, 255, 0.65);
+  --hairline-dash: rgba(255, 255, 255, 0.14);
+
+  --shadow-card:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 24px 60px -32px rgba(0, 0, 0, 0.95);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  color: var(--color-ink);
+}
+
+/* --------------------------------------------------------------------------
+   2. TEMA CLARO — branco de verdade, para destacar seções
+   -------------------------------------------------------------------------- */
+.theme-light {
+  color-scheme: light;
+
+  /* Destaque inverte: agora é preto sobre branco. */
+  --color-accent: #0a0a0a;
+  --color-accent-soft: #000000;
+  --color-accent-deep: #000000;
+  --color-accent-strong: #0a0a0a;
+
+  --color-gold: #0a0a0a;
+  --color-gold-light: #000000;
+  --color-gold-deep: #000000;
+  --color-gold-soft: #0a0a0a;
+
+  --color-surface: #ffffff;
+  --color-surface-low: #f6f6f6;
+  --color-surface-card: #ffffff;
+  --color-surface-high: #f1f1f1;
+  --color-surface-deep: #eaeaea;
+
+  --color-ink: #0a0a0a;
+  --color-ink-muted: #5f5f5f;
+  --color-outline: #d6d6d6;
+  --color-outline-soft: #e7e7e7;
+
+  --color-whatsapp: #0a0a0a;
+  --color-whatsapp-deep: #000000;
+  --color-electric: #0a0a0a;
+  --color-success: #0a0a0a;
+  --color-danger: #b42318;
+
+  --color-on-accent: #ffffff;
+  --color-glass: rgba(255, 255, 255, 0.72);
+  --gradient-accent: linear-gradient(180deg, #1c1c1c 0%, #000000 100%);
+  --gradient-accent-hover: linear-gradient(180deg, #000000 0%, #000000 100%);
+  --gradient-text: linear-gradient(100deg, #0a0a0a 0%, #4a4a4a 40%, #0a0a0a 65%, #6b6b6b 100%);
+  --hairline-bright: rgba(0, 0, 0, 0.35);
+  --hairline-dash: rgba(0, 0, 0, 0.16);
+
+  --shadow-card:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 18px 44px -26px rgba(0, 0, 0, 0.35);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-button: 0 12px 26px -14px rgba(0, 0, 0, 0.65);
+
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+/* Seções claras precisam de um respiro maior entre si. */
+.theme-light.section,
+.theme-light .section {
+  border-bottom-color: var(--color-outline-soft);
+}
+
+/* A classe do tema define fundo branco; aqui devolvemos o cinza bem claro
+   para as seções marcadas como "section--low". */
+.theme-light.section--low {
+  background-color: var(--color-surface-low);
+}
+
+/* Brilho de fundo das seções claras: quase imperceptível, só para dar volume. */
+.theme-light .section--low {
+  background-image: radial-gradient(
+    40rem 20rem at 80% 0%,
+    rgba(0, 0, 0, 0.035),
+    transparent 70%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   3. AJUSTES FINOS DE COMPONENTES NO TEMA CLARO
+   --------------------------------------------------------------------------
+   Alguns componentes ainda têm cores fixas no CSS antigo (bordas brancas,
+   fundos escuros). Aqui corrigimos apenas o que precisa mudar no branco.
+   -------------------------------------------------------------------------- */
+
+/* Cabeçalho das páginas internas (catálogo). */
+.theme-light .page-hero {
+  background:
+    radial-gradient(40rem 22rem at 12% -10%, rgba(0, 0, 0, 0.05), transparent 65%),
+    radial-gradient(34rem 20rem at 92% 0%, rgba(0, 0, 0, 0.035), transparent 60%),
+    var(--color-surface);
+}
+
+.theme-light .page-hero__glow {
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.07), transparent);
+}
+
+/* Cartão lateral do catálogo. */
+.theme-light .catalog-hero__card-icon {
+  border-color: var(--color-outline);
+  background: var(--color-surface-low);
+  color: var(--color-ink);
+}
+
+/* Cartões de serviço: bordas e linhas visíveis sobre o branco. */
+.theme-light .service-card:hover {
+  border-color: #c2c2c2;
+  box-shadow:
+    var(--shadow-card),
+    0 24px 50px -30px rgba(0, 0, 0, 0.45);
+}
+
+.theme-light .service-card__includes li {
+  color: var(--color-ink-muted);
+}
+
+.theme-light .service-card__footer {
+  border-top-color: var(--hairline-dash);
+}
+
+.theme-light .service-card__details {
+  text-decoration-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Etiquetas sobre a FOTO continuam claras: o fundo ali é a imagem escura. */
+.theme-light .service-card__category,
+.theme-light .service-card__duration {
+  color: #f7f7f7;
+}
+
+/* Botão "Agendar" dentro do cartão: preto no tema claro. */
+.theme-light .service-card__book {
+  background: var(--gradient-accent);
+  color: var(--color-on-accent);
+}
+
+.theme-light .service-card__book:hover {
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* Faixa de destaque do catálogo. */
+.theme-light .catalog__note {
+  background:
+    radial-gradient(28rem 14rem at 85% 0%, rgba(0, 0, 0, 0.05), transparent 70%),
+    var(--color-surface-low);
+}
+
+/* Cartão flutuante da seção "A casa": vira vidro branco. */
+.theme-light .about-preview__floating {
+  border-color: var(--color-outline-soft);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.4);
+}
+
+.theme-light .value-item__icon {
+  border-color: var(--color-outline);
+  background: var(--color-surface-low);
+  color: var(--color-ink);
+}
+
+.theme-light .signature-note {
+  border-color: var(--hairline-dash);
+}
