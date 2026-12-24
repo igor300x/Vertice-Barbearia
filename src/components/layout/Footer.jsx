@@ -86,9 +86,17 @@ export function Footer() {
 
       <div className="container site-footer__bottom">
         <p>© {currentYear} {SITE.name}. Todos os direitos reservados.</p>
-        <a href="#topo" className="site-footer__top-link">
-          Voltar ao topo <Icon name="arrowUpRight" size={14} />
-        </a>
+
+        <div className="site-footer__bottom-links">
+          <nav className="site-footer__legal" aria-label="Políticas do site">
+            <Link to="/politica-de-privacidade">Política de Privacidade</Link>
+            <Link to="/politica-de-cookies">Política de Cookies</Link>
+          </nav>
+
+          <a href="#topo" className="site-footer__top-link">
+            Voltar ao topo <Icon name="arrowUpRight" size={14} />
+          </a>
+        </div>
       </div>
     </footer>
   )

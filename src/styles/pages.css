@@ -485,3 +485,296 @@
     width: 100%;
   }
 }
+
+/* --------------------------------------------------------------------------
+   5. PÁGINAS LEGAIS (POLÍTICA DE PRIVACIDADE E DE COOKIES)
+   -------------------------------------------------------------------------- */
+.legal-page {
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+  background: #ffffff;
+  color: #0a0a0a;
+}
+
+.legal-hero .legal-hero__inner {
+  max-width: 62rem;
+}
+
+.legal-hero h1 {
+  margin: 0.6rem 0 0.85rem;
+  max-width: 20ch;
+}
+
+.legal-hero .lead {
+  max-width: 62ch;
+}
+
+.legal-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.legal-page__body {
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.legal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+
+/* Índice lateral: acompanha a rolagem no desktop. */
+.legal-toc {
+  position: sticky;
+  top: calc(var(--header-height) + 1.25rem);
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.legal-toc__list {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.legal-toc__list a {
+  display: block;
+  padding: 0.4rem 0.55rem;
+  border-left: 2px solid transparent;
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: var(--color-ink-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.legal-toc__list a:hover {
+  border-left-color: var(--color-accent);
+  background: var(--color-surface-high);
+  color: var(--color-ink);
+}
+
+.legal-toc__help {
+  display: grid;
+  gap: 0.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--color-outline);
+}
+
+.legal-toc__help p {
+  color: var(--color-ink-muted);
+  font-size: 0.8rem;
+}
+
+.legal-content {
+  display: grid;
+  gap: 1.9rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.legal-section {
+  display: grid;
+  gap: 0.75rem;
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+.legal-section h2 {
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--color-outline-soft);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+
+.legal-section p {
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.legal-list {
+  display: grid;
+  gap: 0.6rem;
+  padding-inline-start: 1.15rem;
+  list-style: disc;
+}
+
+.legal-list li {
+  padding-inline-start: 0.25rem;
+  color: var(--color-ink-muted);
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+.legal-list li::marker {
+  color: var(--color-accent);
+}
+
+.legal-content__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-outline-soft);
+}
+
+.legal-content__related {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.legal-related-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: gap var(--duration-fast) var(--ease-out);
+}
+
+.legal-related-link:hover {
+  gap: 0.65rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   6. RODAPÉ — LINKS LEGAIS E AVISO DE COOKIES
+   -------------------------------------------------------------------------- */
+.site-footer__bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+}
+
+.site-footer__legal a {
+  color: var(--color-ink-muted);
+  font-size: 0.75rem;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.site-footer__legal a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cookie-consent {
+  position: fixed;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: min(32rem, calc(100vw - 7.5rem));
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1rem;
+  background: rgba(10, 10, 13, 0.92);
+  color: #f7f7f7;
+  box-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: fade-up 360ms var(--ease-out) both;
+}
+
+.cookie-consent__text {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.cookie-consent__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.cookie-consent__text p {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.cookie-consent__text a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cookie-consent__text a:hover {
+  color: #d7d7d7;
+}
+
+.cookie-consent .btn {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding-inline: 1.1rem;
+}
+
+@media (max-width: 980px) {
+  .legal-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .legal-toc {
+    position: static;
+  }
+
+  .legal-toc__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  /* No celular, o aviso sobe para não cobrir o botão do assistente. */
+  .cookie-consent {
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 5.5rem;
+    width: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .legal-toc__list {
+    grid-template-columns: 1fr;
+  }
+
+  .legal-content__footer .btn {
+    width: 100%;
+  }
+
+  .cookie-consent {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .cookie-consent .btn {
+    width: 100%;
+  }
+}
