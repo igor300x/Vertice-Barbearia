@@ -71,9 +71,24 @@ export const SITE = {
   ],
 }
 
+// Número que recebe o resumo do agendamento pelo WhatsApp.
+// Em produção é o número da recepção. Em desenvolvimento, se existir a
+// variável VITE_WHATSAPP_TEST_NUMBER no .env.local (ignorado pelo git),
+// o resumo vai para o número de teste da Meta (robô) — só no localhost.
+export const BOOKING_WHATSAPP_NUMBER =
+  (import.meta.env.DEV && import.meta.env.VITE_WHATSAPP_TEST_NUMBER) ||
+  SITE.whatsappNumber
+
 // Link do WhatsApp com mensagem opcional.
 // "encodeURIComponent" transforma quebras de linha e acentos em formato seguro.
 export function whatsappLink(message = '') {
   const base = `https://wa.me/${SITE.whatsappNumber}`
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base
+}
+
+// Variante usada só no resumo do agendamento (pode apontar para o número
+// de teste da Meta em desenvolvimento — ver BOOKING_WHATSAPP_NUMBER).
+export function bookingWhatsappLink(message = '') {
+  const base = `https://wa.me/${BOOKING_WHATSAPP_NUMBER}`
   return message ? `${base}?text=${encodeURIComponent(message)}` : base
 }

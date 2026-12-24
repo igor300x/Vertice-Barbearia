@@ -13,11 +13,11 @@
   isolation: isolate; /* mantém as camadas de fundo presas ao hero */
   display: flex;
   flex-direction: column;
-  /* O herói ocupa a tela inteira logo abaixo do cabeçalho. */
-  min-height: calc(100svh - var(--header-height));
+  /* O herói ocupa a tela inteira; o cabeçalho transparente flutua por cima. */
+  min-height: 100svh;
   overflow: hidden;
   border-bottom: 1px solid var(--color-outline-soft);
-  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: var(--header-height);
 }
 
 /* Vídeo de fundo em tela cheia: SEM escurecimento — cores naturais
@@ -910,7 +910,7 @@
   /* Hero travado na altura da tela no mobile: título em cima,
      botões e informações empurrados para o pé (ver .hero__actions). */
   .hero {
-    height: calc(100svh - var(--header-height));
+    height: 100svh;
   }
 
   .hero__inner {

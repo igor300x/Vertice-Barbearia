@@ -7,12 +7,32 @@
 // Função pura (sem rede e sem banco) — fácil de testar isolada.
 // ============================================================================
 
+// Rótulos esperados (normalizados: minúsculo, sem acento, sem emoji/símbolos no início).
+const EXPECTED_LABELS = {
+  servico: 'servico',
+  data: 'data',
+  horario: 'horario',
+  profissional: 'profissional',
+  valor: 'valor',
+  nome: 'nome',
+  observacao: 'observacao',
+}
+
 function cleanLabel(line) {
+  // Remove emojis/símbolos no início + espaços
   return line.replace(/^[^\p{L}\p{N}]+/u, '').trim()
 }
 
+function normalizeLabel(label) {
+  return label
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+}
+
 function parseBrazilianDate(value) {
-  const match = value?.match(/^(\d{2})\/(\d{2})\/(\d{4})$/)
+  // Aceita DD/MM/YYYY ou DD-MM-YYYY
+  const match = value?.match(/^(\d{2})[\/\-](\d{2})[\/\-](\d{4})$/)
   if (!match) return null
   const [, day, month, year] = match
   return `${year}-${month}-${day}`
@@ -41,15 +61,16 @@ export function parseBookingMessage(text) {
     const separatorIndex = line.indexOf(':')
     if (separatorIndex === -1) continue
 
-    // Sem acentos no rótulo: "Horário" -> "horario", "Serviço" -> "servico"
-    const label = line
-      .slice(0, separatorIndex)
-      .trim()
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
+    const rawLabel = line.slice(0, separatorIndex).trim()
     const value = line.slice(separatorIndex + 1).trim()
-    if (value) fields[label] = value
+    if (!value) continue
+
+    const normLabel = normalizeLabel(rawLabel)
+    // Mapeia para o rótulo canônico esperado
+    const canonical = EXPECTED_LABELS[normLabel]
+    if (canonical) {
+      fields[canonical] = value
+    }
   }
 
   const isoDate = parseBrazilianDate(fields.data)

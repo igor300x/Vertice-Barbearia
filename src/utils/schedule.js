@@ -21,12 +21,20 @@ export const TIME_PERIODS = [
 
 const ALL_SLOTS = TIME_PERIODS.flatMap((period) => period.slots)
 
-// O horário está livre? A simulação antiga marcava horários como ocupados
-// por data; isso foi DESLIGADO a pedido: hoje nenhum horário nasce bloqueado.
-// O bloqueio real vem dos agendamentos confirmados (utils/bookings.js) e do
-// relógio (horários de hoje que já passaram).
+// O horário existe na agenda? Respeita o funcionamento (igual ao robô do
+// WhatsApp em api/_lib/db.js): domingo fechado e, no sábado, só horários
+// antes das 19h. A ocupação real vem dos agendamentos confirmados
+// (utils/bookings.js + banco online) e do relógio (horários de hoje passados,
+// filtrados na tela do horário).
 export function isSlotAvailable(isoDate, time) {
-  return true
+  if (!isoDate || !time) return false
+
+  const date = fromISODate(isoDate)
+  if (isClosedDay(date)) return false // domingo: sem agendamento
+
+  const closeHour = date.getDay() === 6 ? 19 : 21 // sábado fecha às 19h
+  const [hour] = time.split(':').map(Number)
+  return hour < closeHour
 }
 
 // Devolve os períodos já com o campo `available` em cada horário.

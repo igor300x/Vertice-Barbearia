@@ -191,34 +191,39 @@ export function BookingPage() {
 
   return (
     <div className="page-enter booking-page">
-      <div className="container">
-        {/* ------------------------------ HEAD ------------------------------ */}
-        <Reveal className="booking-page__head">
-          <div>
-            <span className="eyebrow">Agendamento online</span>
-            <h1>
-              Reserve seu horário
-              <span className="text-gradient"> em 1 minuto.</span>
-            </h1>
-            <p className="lead">
-              Sem cadastro e sem ligação. Ao final, enviamos o resumo pronto para o WhatsApp da
-              recepção.
-            </p>
-          </div>
+      {/* Faixa preta do topo: preserva o visual original do título, texto e selos. */}
+      <section className="booking-page__hero">
+        <div className="container">
+          {/* ------------------------------ HEAD ------------------------------ */}
+          <Reveal className="booking-page__head">
+            <div>
+              <span className="eyebrow">Agendamento online</span>
+              <h1>
+                Reserve seu horário
+                <span className="text-gradient"> em 1 minuto.</span>
+              </h1>
+              <p className="lead">
+                Sem cadastro e sem ligação. Ao final, enviamos o resumo pronto para o WhatsApp da
+                recepção.
+              </p>
+            </div>
 
-          <div className="booking-page__head-badges">
-            <span className="badge">
-              <Icon name="shield" size={14} /> Reserva gratuita
-            </span>
-            <span className="badge">
-              <Icon name="clock" size={14} /> Pontualidade garantida
-            </span>
-            <span className="badge badge--gold">
-              <span className="live-dot" /> Agenda em tempo real
-            </span>
-          </div>
-        </Reveal>
+            <div className="booking-page__head-badges">
+              <span className="badge">
+                <Icon name="shield" size={14} /> Reserva gratuita
+              </span>
+              <span className="badge">
+                <Icon name="clock" size={14} /> Pontualidade garantida
+              </span>
+              <span className="badge badge--gold">
+                <span className="live-dot" /> Agenda em tempo real
+              </span>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
+      <div className="container booking-page__content">
         {/* ----------------------------- CORPO ----------------------------- */}
         <div className="booking-page__grid">
           <div className="booking-page__main panel panel--lit" ref={mainRef}>

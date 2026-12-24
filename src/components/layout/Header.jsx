@@ -7,7 +7,7 @@
 // - useEffect: escuta o scroll e o teclado (Esc) e faz limpeza dos listeners;
 // - useLocation: fecha o menu automaticamente ao trocar de página.
 // ============================================================================
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { SITE, whatsappLink } from '../../data/site'
 import { Button } from '../ui/Button'
@@ -26,6 +26,8 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const location = useLocation()
+  const headerRef = useRef(null)
+  const isHome = location.pathname === '/'
 
   // Fecha o menu mobile sempre que a rota muda. Sem isso, ele ficaria aberto
   // sobre a nova página (um bug comum e fácil de esquecer).
@@ -33,14 +35,30 @@ export function Header() {
     setIsMenuOpen(false)
   }, [location.pathname, location.hash])
 
-  // Adiciona uma sombra/escurecimento ao cabeçalho depois de rolar um pouco.
+  // Na Home, o cabeçalho fica transparente enquanto o hero cobre toda a navbar.
+  // Quando a borda inferior da imagem chega à base do cabeçalho (ele saindo da
+  // imagem), volta ao vidro escuro. Nas demais páginas escurece após 16px.
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 16)
+    const updateHeader = () => {
+      if (isHome) {
+        const hero = document.querySelector('.hero')
+        const headerHeight = headerRef.current?.offsetHeight ?? 80
+        const heroBottom = hero ? hero.getBoundingClientRect().bottom : 0
+        // `heroBottom > headerHeight` = imagem ainda cobrindo a navbar inteira.
+        setIsScrolled(heroBottom <= headerHeight)
+        return
+      }
+      setIsScrolled(window.scrollY > 16)
+    }
 
-    handleScroll()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+    updateHeader()
+    window.addEventListener('scroll', updateHeader, { passive: true })
+    window.addEventListener('resize', updateHeader)
+    return () => {
+      window.removeEventListener('scroll', updateHeader)
+      window.removeEventListener('resize', updateHeader)
+    }
+  }, [isHome])
 
   // Permite fechar o menu com a tecla Esc (acessibilidade).
   useEffect(() => {
@@ -57,6 +75,7 @@ export function Header() {
   // O NavLink considera apenas o caminho (/), então "/#contato" e "/" ficariam
   // ativos ao mesmo tempo. Esta função ajusta o destaque usando também o hash.
   const isContactAnchor = location.pathname === '/' && location.hash === '#contato'
+  const isHeaderTransparent = isHome && !isScrolled && !isMenuOpen
 
   function isItemActive(item, isActive) {
     if (item.hash) return isContactAnchor
@@ -73,7 +92,12 @@ export function Header() {
   }
 
   return (
-    <header className={`site-header ${isScrolled ? 'site-header--scrolled' : ''}`}>
+    <header
+      ref={headerRef}
+      className={`site-header ${isHome ? 'site-header--home' : ''} ${
+        isHeaderTransparent ? 'site-header--transparent' : ''
+      } ${isScrolled ? 'site-header--scrolled' : ''}`}
+    >
       <div className="container site-header__inner">
         {/* Marca: link para a Home. */}
         <Link to="/" className="brand" aria-label={`${SITE.name} — página inicial`}>
@@ -112,10 +136,6 @@ export function Header() {
         </nav>
 
         <div className="site-header__actions">
-          <Button to="/agendamento" icon="calendar" className="site-header__cta">
-            Agendar horário
-          </Button>
-
           {/* Botão do menu mobile (só aparece em telas pequenas). */}
           <button
             type="button"

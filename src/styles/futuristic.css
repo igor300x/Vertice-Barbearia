@@ -309,6 +309,43 @@
     0 26px 60px -34px rgba(0, 0, 0, 1);
 }
 
+/* Na Home, o cabeçalho flutua SOBRE o hero (fora do fluxo) para a imagem
+   ocupar a tela inteira. Ao rolar, o fundo escuro de --scrolled assume. */
+.site-header.site-header--home {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+}
+
+/* Estado transparente: só um degradê suave no topo escurece o suficiente
+   para o texto/botões ficarem legíveis sem esconder a imagem. */
+.site-header.site-header--transparent {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 5, 10, 0.72) 0%,
+    rgba(3, 5, 10, 0.42) 55%,
+    rgba(3, 5, 10, 0) 100%
+  );
+  background-repeat: no-repeat;
+  border-bottom: none;
+  box-shadow: none;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+/* Sombra leve no texto garante contraste mesmo sobre áreas claras da foto. */
+.site-header--transparent .brand__text strong,
+.site-header--transparent .brand__text small,
+.site-header--transparent .site-nav__link {
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}
+
 /* Menu sem moldura: apenas o fundo do cabeçalho desenha o visual */
 .site-nav {
   gap: 0.15rem;

@@ -18,6 +18,8 @@
 *::before,
 *::after {
   box-sizing: border-box; /* largura inclui padding e borda: layouts previsíveis */
+  /* Remove o flash/realce azulado que o navegador mobile pinta ao tocar. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 * {
