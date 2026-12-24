@@ -61,7 +61,7 @@ export function LegalPage({ policy }) {
             </nav>
 
             <div className="legal-toc__help">
-              <p>Vertice Barbearia</p>
+              <p>Vértice Barbearia</p>
             </div>
           </aside>
 
