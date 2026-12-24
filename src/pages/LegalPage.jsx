@@ -53,68 +53,51 @@ export function LegalPage({ policy }) {
                   <li key={section.id}>
                     <a href={`#${section.id}`}>
                       {/* Remove o "1. " do título para o índice ficar enxuto. */}
-                      {section.title.replace(/^\d+\.\s*/, '')}
+                      {section.title.replace(/^\d+\s*/, '')}
                     </a>
                   </li>
                 ))}
               </ol>
             </nav>
 
-            <div className="legal-toc__help">
-              <p>Ficou alguma dúvida?</p>
-              <Button
-                href={whatsappLink(
-                  'Olá! Tenho uma dúvida sobre privacidade e cookies no site da Vértice.',
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="secondary"
-                size="sm"
-                icon="whatsapp"
-                block
-              >
-                Falar com a recepção
-              </Button>
-            </div>
+            <article className="legal-content panel panel--lit">
+              {policy.sections.map((section) => (
+                <section key={section.id} id={section.id} className="legal-section">
+                  <h2>{section.title}</h2>
+
+                  {section.paragraphs?.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+
+                  {section.list && (
+                    <ul className="legal-list">
+                      {section.list.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {section.after?.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </section>
+              ))}
+
+              <footer className="legal-content__footer">
+                <div className="legal-content__related">
+                  <span className="eyebrow">{policy.related.label}</span>
+                  <Link to={policy.related.to} className="legal-related-link">
+                    {policy.related.text}
+                    <Icon name="arrowRight" size={16} />
+                  </Link>
+                </div>
+
+                <Button to="/agendamento" icon="calendar">
+                  Agendar horário
+                </Button>
+              </footer>
+            </article>
           </aside>
-
-          <article className="legal-content panel panel--lit">
-            {policy.sections.map((section) => (
-              <section key={section.id} id={section.id} className="legal-section">
-                <h2>{section.title}</h2>
-
-                {section.paragraphs?.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-
-                {section.list && (
-                  <ul className="legal-list">
-                    {section.list.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                )}
-
-                {section.after?.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </section>
-            ))}
-
-            <footer className="legal-content__footer">
-              <div className="legal-content__related">
-                <span className="eyebrow">{policy.related.label}</span>
-                <Link to={policy.related.to} className="legal-related-link">
-                  {policy.related.text}
-                  <Icon name="arrowRight" size={16} />
-                </Link>
-              </div>
-
-              <Button to="/agendamento" icon="calendar">
-                Agendar horário
-              </Button>
-            </footer>
-          </article>
         </div>
       </section>
     </div>
