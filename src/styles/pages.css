@@ -565,11 +565,13 @@
   gap: 0.6rem;
   padding-top: 0.9rem;
   border-top: 1px dashed var(--color-outline);
+  text-align: center;
 }
 
 .legal-toc__help p {
   color: var(--color-ink-muted);
   font-size: 0.8rem;
+  text-align: center;
 }
 
 .legal-content {
