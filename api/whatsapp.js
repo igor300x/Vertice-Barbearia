@@ -376,20 +376,9 @@ async function handleIncomingText(message) {
     return
   }
 
-  // 6) Mensagem não reconhecida
-  await sendText(
-    from,
-    [
-      'Olá! Seja bem-vindo à Vértice Barbearia.',
-      '',
-      'Não entendi sua mensagem. Como posso ajudar?',
-      '',
-      '📋 Opções rápidas:',
-      '• Digite "agendar" para marcar um horário passo a passo',
-      '• Pergunte sobre "horário", "preço", "endereço", "pagamento", "serviços"',
-      '• Ou acesse o site e envie o resumo do agendamento: ' + SITE_URL + '/agendamento',
-    ].join('\n'),
-  )
+  // 6) Mensagem não reconhecida: apresenta botões interativos
+  // (agendar / ver horários / acessar o site), sem exigir digitação.
+  await sendUnrecognizedHelp(from)
 }
 
 // Saudação conforme o horário de Brasília (o servidor roda em UTC):
@@ -1022,6 +1011,21 @@ async function handleButtonReply(message) {
     return
   }
 
+  // Botões do aviso "não entendi sua mensagem"
+  if (reply.id === 'ajuda_agendar') {
+    await deleteConversation(from)
+    await startConversation(from)
+    return
+  }
+  if (reply.id === 'ajuda_horario') {
+    await sendHoursWithBookingButton(from)
+    return
+  }
+  if (reply.id === 'ajuda_site') {
+    await sendSiteButton(from)
+    return
+  }
+
   // Botões do resumo final (sem código de agendamento)
   if (reply.id.startsWith('final_')) {
     const conv = await getConversation(from)
@@ -1229,6 +1233,65 @@ async function sendReception(phoneNumber) {
     buttons: [
       { type: 'url', url: 'https://wa.me/5531984421080', title: 'WhatsApp recepção' },
     ],
+  })
+}
+
+// Aviso de mensagem não reconhecida: 2 BOTÕES interativos (sem link externo).
+// 1) Agendar no WhatsApp -> inicia o passo a passo do agendamento
+// 2) Ver horários -> responde com os horários do site + botão de agendar
+// A opção "Acessar o site" foi removida pois o botão URL não confiavelmente
+// direciona o cliente para fora do WhatsApp.
+async function sendUnrecognizedHelp(phoneNumber) {
+  const summary = [
+    'Olá, seja bem-vindo à Vértice Barbearia.',
+    '',
+    'Não entendi sua mensagem. Como posso ajudar?',
+  ].join('\n')
+  const header = {
+    type: 'image',
+    image: { link: SITE_URL + '/images/vertice-logo.png' },
+  }
+
+  await sendBookingButtons(phoneNumber, {
+    code: '',
+    header,
+    summary,
+    footer: 'Vértice Barbearia',
+    buttons: [
+      { type: 'reply', reply: { id: 'ajuda_agendar', title: 'Agendar no WhatsApp' } },
+      { type: 'reply', reply: { id: 'ajuda_horario', title: 'Ver horários' } },
+    ],
+  })
+}
+
+// Resposta ao botão "Ver horários": horários do site + botão de agendar.
+async function sendHoursWithBookingButton(phoneNumber) {
+  await sendBookingButtons(phoneNumber, {
+    code: '',
+    summary: [
+      '🕐 *Horário de funcionamento*',
+      '',
+      'Segunda a sexta: 09h–21h',
+      'Sábado: 09h–19h',
+      'Domingo: fechado',
+      '',
+      'Que tal garantir seu horário agora?',
+    ].join('\n'),
+    footer: 'Vértice Barbearia',
+    buttons: [
+      { type: 'reply', reply: { id: 'ajuda_agendar', title: 'Agendar no WhatsApp' } },
+    ],
+  })
+}
+
+// Resposta ao botão "Acessar o site" (quando usado como botão de resposta):
+// envia o botão de link, sem exibir a URL no texto.
+async function sendSiteButton(phoneNumber) {
+  await sendBookingButtons(phoneNumber, {
+    code: '',
+    summary: '🌐 Toque abaixo para acessar o site da Vértice Barbearia:',
+    footer: 'Vértice Barbearia',
+    buttons: [{ type: 'url', url: SITE_URL, title: 'Acessar o site' }],
   })
 }
 

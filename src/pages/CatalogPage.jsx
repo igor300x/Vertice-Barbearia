@@ -141,9 +141,6 @@ export function CatalogPage() {
               <Button to="/agendamento?servico=combo" icon="calendar">
                 Agendar combo
               </Button>
-              <Button to="/agendamento" variant="secondary" iconRight="arrowRight">
-                Ver agenda
-              </Button>
             </div>
           </Reveal>
         </div>
