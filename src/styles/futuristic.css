@@ -1,11 +1,12 @@
 /* ==========================================================================
-   futuristic.css — DESIGN 3D, CORES VIVAS E FUTURÍSTICO
+   futuristic.css — DESIGN 3D E EFEITOS DE PROFUNDIDADE
    --------------------------------------------------------------------------
-   Substitui o tema preto e branco por um visual alto padrão com:
-   - Gradientes neon (ciano, magenta, roxo, amarelo)
+   Paleta padrão do site (Editorial Noir): preto, branco e cinzas.
+   - Botões primários: brancos sobre fundos escuros/fotos e
+     pretos sobre fundos claros (definidos em tokens.css/theme.css)
    - Efeitos 3D: profundidade, sombras longas, vidro (glassmorphism)
-   - Elementos flutuantes e brilhos (bloom)
-   - Tipografia moderna e ousada
+   - Brilhos neutros (branco/cinza), sem gradientes coloridos
+   - Verde reservado ao WhatsApp (botões e chat)
 
    MESMA ESTRUTURA REACT: todas as rotas e componentes continuam iguais.
    Só muda a camada visual (CSS).
@@ -15,10 +16,10 @@
    1. CORES VIVAS (substitui preto/branco por paleta futurística)
    -------------------------------------------------------------------------- */
 :root {
-  /* Cor principal / destaque: gradiente neon */
-  --color-accent: #00f2ff;          /* ciano neon */
-  --color-accent-soft: rgba(0, 242, 255, 0.35);
-  --color-accent-deep: #bc13fe;     /* magenta neon */
+  /* Cor principal / destaque: branco (padrão único do site) */
+  --color-accent: #f5f5f5;          /* branco suave */
+  --color-accent-soft: rgba(255, 255, 255, 0.35);
+  --color-accent-deep: #8f8f8f;     /* cinza médio */
   --color-accent-strong: #ffffff;
 
   /* Apelidos antigos (mantidos para compatibilidade com componentes existentes) */
@@ -37,13 +38,13 @@
   /* Texto */
   --color-ink: #f8fafc;             /* texto principal (branco gelo) */
   --color-ink-muted: #94a3b8;       /* texto secundário (cinza azulado claro) */
-  --color-outline: rgba(0, 242, 255, 0.35);   /* borda neon ciano */
+  --color-outline: rgba(255, 255, 255, 0.35);   /* borda clara sobre o escuro */
   --color-outline-soft: rgba(255, 255, 255, 0.08);
 
   /* Cores semânticas adaptadas */
   --color-whatsapp: #25d366;        /* verde WhatsApp vivo */
   --color-whatsapp-deep: #128c7e;
-  --color-electric: #00f2ff;        /* ciano elétrico */
+  --color-electric: #f5f5f5;        /* antigo ciano: volta à cor padrão */
   --color-success: #22c55e;         /* verde vivo */
   --color-danger: #ff4d4d;          /* vermelho neon */
 
@@ -52,16 +53,16 @@
      ------------------------------------------------------------------ */
   --color-on-accent: #000000;       /* texto sobre cor de destaque */
 
-  /* Gradientes neon */
-  --gradient-accent: linear-gradient(135deg, #00f2ff 0%, #bc13fe 50%, #facc15 100%);
-  --gradient-accent-hover: linear-gradient(135deg, #00f2ff 0%, #bc13fe 100%);
-  --gradient-text: linear-gradient(135deg, #ffffff 0%, #00f2ff 40%, #bc13fe 70%, #ffffff 100%);
+  /* Gradientes neutros (mesmos valores de tokens.css/theme.css) */
+  --gradient-accent: linear-gradient(180deg, #ffffff 0%, #ececec 100%);
+  --gradient-accent-hover: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+  --gradient-text: linear-gradient(100deg, #ffffff 0%, #ededed 38%, #ffffff 62%, #c4c4c4 100%);
   --gradient-deep: linear-gradient(180deg, #05050a 0%, #0a0a12 100%);
   --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
 
   --color-glass: rgba(15, 15, 25, 0.45);   /* vidro escuro */
-  --hairline-bright: rgba(0, 242, 255, 0.5);
-  --hairline-dash: rgba(0, 242, 255, 0.25);
+  --hairline-bright: rgba(255, 255, 255, 0.5);
+  --hairline-dash: rgba(255, 255, 255, 0.25);
 
   /* ------------------------------------------------------------------
      2. TIPOGRAFIA MODERNA E PREMIUM
@@ -110,11 +111,11 @@
   --shadow-card:
     0 1px 3px rgba(0, 0, 0, 0.5),
     0 10px 40px -10px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(0, 242, 255, 0.15);
-  --shadow-glow: 0 0 60px rgba(0, 242, 255, 0.35);
-  --shadow-glow-magenta: 0 0 60px rgba(188, 19, 254, 0.35);
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-glow: 0 0 60px rgba(255, 255, 255, 0.18);
+  --shadow-glow-magenta: 0 0 60px rgba(255, 255, 255, 0.12);
   --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  --shadow-button: 0 0 30px rgba(0, 242, 255, 0.4);
+  --shadow-button: 0 10px 30px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.12);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -197,7 +198,7 @@
   left: 50%;
   width: 60vw;
   height: 60vw;
-  background: radial-gradient(circle, rgba(0, 242, 255, 0.15) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
   transform: translateX(-50%);
   z-index: 0;
   pointer-events: none;
@@ -228,7 +229,7 @@
 }
 .btn-futuro:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 40px rgba(0, 242, 255, 0.6);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.35);
 }
 .btn-futuro:active {
   transform: scale(0.96);
@@ -494,7 +495,8 @@
 }
 
 /* --------------------------------------------------------------------------
-   BOTÕES (site inteiro): efeitos de hover rápidos e diretos
+   BOTÕES (site inteiro): efeitos de hover lentos e suaves (500ms),
+   para o brilho/transformação surgirem de forma gradual ao passar o mouse
    -------------------------------------------------------------------------- */
 button,
 .btn,
@@ -511,8 +513,73 @@ a.btn,
 .calendar__day,
 .stepper__button,
 .site-footer__top-link {
-  transition-duration: 150ms !important;
+  transition-duration: var(--duration-slow) !important;
   transition-timing-function: var(--ease-out) !important;
+}
+
+/* Botões da seção Contato (rodapé): a transição deles não incluía
+   box-shadow, por isso o brilho não aparecia nem animava. */
+.social-link,
+.site-footer__top-link {
+  transition-property: border-color, color, background-color, box-shadow;
+}
+
+/* Hover dos botões: brilho difuso em forma de nuvem ao redor do botão
+   (sombras bem desfocadas, sem contorno marcado), na cor padrão do tema —
+   branco sobre fundo escuro/foto, preto sobre fundo claro. O desfoque
+   grande é o que cria o efeito de "nuvem" da referência. */
+.btn:not(.btn--whatsapp):hover,
+.btn:not(.btn--whatsapp):focus-visible,
+.btn-futuro:hover,
+.btn-futuro:focus-visible,
+.service-card__book:hover,
+.service-card__book:focus-visible,
+.social-link:hover,
+.social-link:focus-visible,
+.site-footer__top-link:hover,
+.site-footer__top-link:focus-visible {
+  box-shadow:
+    0 0 16px 2px color-mix(in srgb, var(--color-accent-strong) 28%, transparent),
+    0 0 40px 8px color-mix(in srgb, var(--color-accent-strong) 12%, transparent),
+    0 10px 24px -12px rgba(0, 0, 0, 0.45);
+}
+
+/* Botão do WhatsApp (verde): brilho verde bem suave no hover, sem o
+   clareamento branco dos demais botões e sem o pulso enquanto hover. */
+.btn--whatsapp:hover,
+.btn--whatsapp:focus-visible,
+.social-link--whatsapp:hover,
+.social-link--whatsapp:focus-visible,
+.service-modal__footer .btn--ghost:hover,
+.service-modal__footer .btn--ghost:focus-visible,
+.theme-light .btn--whatsapp:hover,
+.theme-light .btn--whatsapp:focus-visible {
+  animation: none;
+  box-shadow:
+    0 0 24px 4px rgba(37, 211, 102, 0.42),
+    0 0 56px 10px rgba(37, 211, 102, 0.2),
+    0 10px 24px -12px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Contato (rodapé): no hover, a borda do botão de WhatsApp continua
+   verde — nunca a linha branca do hover padrão dos links sociais. */
+.social-link--whatsapp:hover,
+.social-link--whatsapp:focus-visible,
+.theme-light .social-link--whatsapp:hover,
+.theme-light .social-link--whatsapp:focus-visible {
+  border-color: var(--color-whatsapp);
+}
+
+/* Nas seções claras, a nuvem usa a mesma cor do botão (preto) com
+   intensidade um pouco menor para não pesar sobre o branco. */
+.theme-light .btn:not(.btn--whatsapp):hover,
+.theme-light .btn:not(.btn--whatsapp):focus-visible,
+.theme-light .service-card__book:hover,
+.theme-light .service-card__book:focus-visible {
+  box-shadow:
+    0 0 16px 2px color-mix(in srgb, var(--color-accent-strong) 22%, transparent),
+    0 0 40px 8px color-mix(in srgb, var(--color-accent-strong) 10%, transparent),
+    0 10px 24px -12px rgba(0, 0, 0, 0.4);
 }
 
 /* --------------------------------------------------------------------------

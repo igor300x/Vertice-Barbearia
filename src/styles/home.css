@@ -192,6 +192,15 @@
   animation: fade-up 450ms var(--ease-out) both;
 }
 
+/* Palavra final do título (assinatura / presença / identidade):
+   cor viva de destaque (ciano -> magenta) preenchendo a palavra
+   inteira — sem o brilho animado que a deixava esbranquiçada/cinza.
+   Combina com o site e aparece bem sobre o véu escuro do hero. */
+.hero__word.text-gradient {
+  background-image: linear-gradient(90deg, #00e5ff 0%, #bc13fe 55%, #ff4fd8 100%);
+  background-size: 100% auto;
+}
+
 
 .hero__title-dot {
   color: var(--color-gold);
@@ -922,15 +931,18 @@
     padding-bottom: 1.75rem;
   }
 
-  /* Sem escurecimento no mobile também: só um apoio levíssimo no topo
-     e na base; a leitura fica por conta da sombra do texto. */
+  /* Mobile: véu bem mais escuro atrás do título (topo da tela) para o
+     texto branco não se perder na foto clara do salão. A foto continua
+     visível no meio/embaixo; só a faixa do título escurece. */
   .hero__scrim {
     background: linear-gradient(
       180deg,
-      rgba(5, 5, 10, 0.48) 0%,
-      rgba(5, 5, 10, 0) 32%,
-      rgba(5, 5, 10, 0) 64%,
-      rgba(5, 5, 10, 0.6) 100%
+      rgba(5, 5, 10, 0.82) 0%,
+      rgba(5, 5, 10, 0.72) 20%,
+      rgba(5, 5, 10, 0.5) 40%,
+      rgba(5, 5, 10, 0.22) 58%,
+      rgba(5, 5, 10, 0.35) 78%,
+      rgba(5, 5, 10, 0.72) 100%
     );
   }
 

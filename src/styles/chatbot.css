@@ -192,8 +192,8 @@
   border-radius: 10px;
   background: transparent;
   box-shadow:
-    0 0 0 1px rgba(0, 242, 255, 0.25),
-    0 6px 16px -8px rgba(188, 19, 254, 0.55);
+    0 0 0 1px rgba(255, 255, 255, 0.15),
+    0 6px 16px -8px rgba(0, 0, 0, 0.55);
 }
 
 .chatbot__avatar img {
@@ -220,11 +220,16 @@
   height: 40px;
   border-radius: 50%;
   color: var(--color-ink-muted);
+  transition:
+    color var(--duration-slow) var(--ease-out),
+    background-color var(--duration-slow) var(--ease-out),
+    box-shadow var(--duration-slow) var(--ease-out);
 }
 
 .chatbot__close:hover {
   color: var(--color-ink);
   background: rgba(10, 10, 10, 0.5);
+  box-shadow: 0 0 16px 2px color-mix(in srgb, var(--color-accent-strong) 22%, transparent);
 }
 
 /* Área de mensagens ------------------------------------------------------ */
@@ -282,15 +287,30 @@
   font-size: 0.68rem;
   font-weight: 700;
   justify-self: start;
+  transition:
+    background-color var(--duration-slow) var(--ease-out),
+    box-shadow var(--duration-slow) var(--ease-out);
 }
 
 .chatbot__cta:hover {
   background: var(--color-gold-light);
+  box-shadow:
+    0 0 16px 2px color-mix(in srgb, var(--color-accent-strong) 28%, transparent),
+    0 0 40px 8px color-mix(in srgb, var(--color-accent-strong) 12%, transparent);
 }
 
 .chatbot__cta--whatsapp {
   background: var(--color-whatsapp);
   color: #04160a;
+}
+
+/* Hover do botão de WhatsApp do chatbot: continua verde (sem virar cinza)
+   e ganha o brilho suave esverdeado ao redor. */
+.chatbot__cta--whatsapp:hover {
+  background: var(--color-whatsapp);
+  box-shadow:
+    0 0 24px 4px rgba(37, 211, 102, 0.42),
+    0 0 56px 10px rgba(37, 211, 102, 0.2);
 }
 
 /* Três pontinhos de "digitando". */
@@ -339,13 +359,17 @@
   font-size: 0.64rem;
   font-weight: 600;
   transition:
-    border-color var(--duration-fast),
-    color var(--duration-fast);
+    border-color var(--duration-slow) var(--ease-out),
+    color var(--duration-slow) var(--ease-out),
+    box-shadow var(--duration-slow) var(--ease-out);
 }
 
 .chatbot__chip:hover {
   border-color: var(--color-gold);
   color: var(--color-gold-light);
+  box-shadow:
+    0 0 14px 2px color-mix(in srgb, var(--color-accent-strong) 24%, transparent),
+    0 0 32px 6px color-mix(in srgb, var(--color-accent-strong) 10%, transparent);
 }
 
 /* Formulário ------------------------------------------------------------- */
@@ -394,6 +418,9 @@
 
 .chatbot__send:hover:not(:disabled) {
   background: var(--color-gold-light);
+  box-shadow:
+    0 0 16px 2px color-mix(in srgb, var(--color-accent-strong) 28%, transparent),
+    0 0 36px 6px color-mix(in srgb, var(--color-accent-strong) 12%, transparent);
 }
 
 .chatbot__send:disabled {

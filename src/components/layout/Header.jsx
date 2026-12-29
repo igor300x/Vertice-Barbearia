@@ -173,15 +173,17 @@ export function Header() {
             Agendar horário
           </Button>
 
-          <a
+          <Button
             href={whatsappLink('Olá! Gostaria de saber mais sobre a Vértice.')}
             target="_blank"
             rel="noopener noreferrer"
+            variant="whatsapp"
+            icon="whatsapp"
+            block
             className="mobile-menu__whatsapp"
           >
-            <Icon name="whatsapp" size={18} />
-            {SITE.phoneDisplay}
-          </a>
+            WhatsApp
+          </Button>
         </nav>
       </div>
     </header>

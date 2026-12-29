@@ -32,7 +32,7 @@ export function Footer() {
               className="social-link social-link--whatsapp"
             >
               <Icon name="whatsapp" size={16} />
-              <span>{SITE.phoneDisplay}</span>
+              <span>WhatsApp</span>
             </a>
 
             <a
