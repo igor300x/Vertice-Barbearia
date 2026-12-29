@@ -193,17 +193,24 @@
 }
 
 /* Palavra final do título (assinatura / presença / identidade):
-   cor viva de destaque (ciano -> magenta) preenchendo a palavra
-   inteira — sem o brilho animado que a deixava esbranquiçada/cinza.
-   Combina com o site e aparece bem sobre o véu escuro do hero. */
+   gradiente branco gelo (branco com toque azulado) preenchendo a
+   palavra inteira — sem o brilho animado que a deixava cinza.
+   O branco gelo se diferencia do restante do título (branco puro)
+   e aparece bem sobre o véu escuro do hero. */
 .hero__word.text-gradient {
-  background-image: linear-gradient(90deg, #00e5ff 0%, #bc13fe 55%, #ff4fd8 100%);
+  background-image: linear-gradient(
+    90deg,
+    #eafcff 0%,
+    #bfefff 40%,
+    #ffffff 70%,
+    #9adcff 100%
+  );
   background-size: 100% auto;
 }
 
 
 .hero__title-dot {
-  color: var(--color-gold);
+  color: #bfefff;
 }
 
 .hero__lead {
