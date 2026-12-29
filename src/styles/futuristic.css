@@ -582,6 +582,52 @@ a.btn,
     0 10px 24px -12px rgba(0, 0, 0, 0.4);
 }
 
+/* SOMENTE MOBILE: nuvem de hover bem maior e mais intensa, para o
+   cliente perceber o destaque do botão mesmo na tela pequena.
+   O :active entra para o toque também mostrar o brilho ao pressionar. */
+@media (max-width: 900px) {
+  .btn:not(.btn--whatsapp):hover,
+  .btn:not(.btn--whatsapp):active,
+  .btn-futuro:hover,
+  .service-card__book:hover,
+  .service-card__book:active,
+  .social-link:hover,
+  .social-link:active,
+  .site-footer__top-link:hover,
+  .site-footer__top-link:active {
+    box-shadow:
+      0 0 34px 6px color-mix(in srgb, var(--color-accent-strong) 42%, transparent),
+      0 0 84px 18px color-mix(in srgb, var(--color-accent-strong) 22%, transparent),
+      0 12px 28px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  .theme-light .btn:not(.btn--whatsapp):hover,
+  .theme-light .btn:not(.btn--whatsapp):active,
+  .theme-light .service-card__book:hover,
+  .theme-light .service-card__book:active {
+    box-shadow:
+      0 0 34px 6px color-mix(in srgb, var(--color-accent-strong) 34%, transparent),
+      0 0 84px 18px color-mix(in srgb, var(--color-accent-strong, #0a0a0a) 16%, transparent),
+      0 12px 28px -12px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Botões verdes do WhatsApp: nuvem verde bem maior no mobile. */
+  .btn--whatsapp:hover,
+  .btn--whatsapp:active,
+  .social-link--whatsapp:hover,
+  .social-link--whatsapp:active,
+  .service-modal__footer .btn--ghost:hover,
+  .theme-light .btn--whatsapp:hover,
+  .theme-light .btn--whatsapp:active,
+  .chatbot__cta--whatsapp:hover,
+  .chatbot__cta--whatsapp:active {
+    box-shadow:
+      0 0 34px 6px rgba(37, 211, 102, 0.55),
+      0 0 84px 18px rgba(37, 211, 102, 0.28),
+      0 12px 28px -12px rgba(0, 0, 0, 0.45) !important;
+  }
+}
+
 /* --------------------------------------------------------------------------
    CHATBOT x "REDUZIR MOVIMENTO": o botão de acesso mantém as animações
    de clique (abrir/fechar) e de troca de ícone no scroll em qualquer
